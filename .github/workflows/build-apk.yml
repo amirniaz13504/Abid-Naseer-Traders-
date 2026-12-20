@@ -28,8 +28,16 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager --licenses || true
-          sdkmanager "platform-tools" \
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found."
+            exit 1
+          fi
+
+          yes | "$SDKMANAGER" --licenses || true
+
+          "$SDKMANAGER" "platform-tools" \
             "platforms;android-34" \
             "platforms;android-35" \
             "platforms;android-36" \
@@ -60,7 +68,7 @@ jobs:
           fi
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Android project found at: $PROJECT_DIR"
+          echo "Project found: $PROJECT_DIR"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -80,7 +88,7 @@ jobs:
           logo = Path("logo.png")
 
           if not logo.exists():
-              print("ERROR: logo.png not found.")
+              print("ERROR: logo.png not found in repository root.")
               sys.exit(1)
 
           manifests = list(Path("extracted").glob("**/src/main/AndroidManifest.xml"))
@@ -119,12 +127,12 @@ jobs:
           adaptive_folder = res / "mipmap-anydpi-v26"
           adaptive_folder.mkdir(parents=True, exist_ok=True)
 
-          adaptive = ''' + "'''" + '''<?xml version="1.0" encoding="utf-8"?>
+          adaptive = """<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@android:color/white"/>
               <foreground android:drawable="@mipmap/ic_launcher"/>
           </adaptive-icon>
-          ''' + "'''" + '''
+          """
 
           for name in ["ic_launcher.xml", "ic_launcher_round.xml"]:
               (adaptive_folder / name).write_text(adaptive)
