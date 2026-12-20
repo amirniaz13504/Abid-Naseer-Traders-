@@ -35,7 +35,6 @@ jobs:
               print("ERROR: logo.png not found in repo root")
               sys.exit(1)
 
-          # Ensure Pillow is available so a renamed JPG/WebP still becomes a valid PNG
           try:
               from PIL import Image
           except ImportError:
@@ -53,7 +52,6 @@ jobs:
 
           updated = 0
           for res in res_dirs:
-              # 1. Replace existing launcher PNGs across mipmap-* and drawable*
               for pattern in (
                   "mipmap-*/ic_launcher.png",
                   "mipmap-*/ic_launcher_round.png",
@@ -76,7 +74,6 @@ jobs:
                       print("Updated:", target)
                       updated += 1
 
-              # 2. Ensure standard mipmap density folders have launcher PNGs
               for density, px in (
                   ("mipmap-mdpi", 48),
                   ("mipmap-hdpi", 72),
@@ -92,7 +89,6 @@ jobs:
                           im.resize((px, px), Image.Resampling.LANCZOS).save(out, format="PNG")
                       updated += 1
 
-              # 3. Add a solid background color for adaptive icons
               values_dir = os.path.join(res, "values")
               os.makedirs(values_dir, exist_ok=True)
               bg_xml = os.path.join(values_dir, "ic_launcher_background_color.xml")
@@ -104,8 +100,51 @@ jobs:
                       '</resources>\n'
                   )
 
-              # 4. Overwrite adaptive icon XMLs so Android 8+ uses the logo foreground
               anydpi_dir = os.path.join(res, "mipmap-anydpi-v26")
               os.makedirs(anydpi_dir, exist_ok=True)
               adaptive_xml = (
                   '<?xml version="1.0" encoding="utf-8"?>\n'
+                  '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+                  '    <background android:drawable="@color/ic_launcher_background"/>\n'
+                  '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+                  '    <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+                  '</adaptive-icon>\n'
+              )
+              for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+                  xml_path = os.path.join(anydpi_dir, xml_name)
+                  with open(xml_path, "w", encoding="utf-8") as f:
+                      f.write(adaptive_xml)
+                  print("Wrote adaptive icon:", xml_path)
+
+          for manifest in glob.glob("extracted/**/AndroidManifest.xml", recursive=True):
+              with open(manifest, "r", encoding="utf-8", errors="ignore") as f:
+                  content = f.read()
+              new_content = re.sub(
+                  r'(android:(?:roundIcon|icon)=")[^"]+(")',
+                  r'\1@mipmap/ic_launcher\2',
+                  content,
+              )
+              if new_content != content:
+                  with open(manifest, "w", encoding="utf-8") as f:
+                      f.write(new_content)
+                  print("Updated manifest icons:", manifest)
+
+          print("Total PNGs written:", updated)
+          EOF
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: extracted/AbidNaseerTradersAndroidProject
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abid-Naseer-Traders-APK
+          path: extracted/AbidNaseerTradersAndroidProject/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
