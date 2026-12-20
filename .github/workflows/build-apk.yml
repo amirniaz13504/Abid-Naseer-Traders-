@@ -23,21 +23,12 @@ jobs:
 
       - name: Configure Android SDK
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
 
       - name: Install Android SDK packages
         run: |
-          if [ ! -f "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            echo "ERROR: Android SDK command-line tools were not found."
-            ls -R "$ANDROID_HOME/cmdline-tools" || true
-            exit 1
-          fi
-
-          yes | sdkmanager --licenses || true
-
+          sdkmanager --licenses || true
           sdkmanager "platform-tools" \
             "platforms;android-34" \
             "platforms;android-35" \
@@ -49,40 +40,53 @@ jobs:
           mkdir -p extracted
           unzip -q AbidNaseerTraders_Android_MobileBuild.zip -d extracted
 
-          GRADLEW=$(find extracted -name gradlew -type f | head -n 1)
+          SETTINGS=$(find extracted -name settings.gradle -type f | head -n 1)
 
-          if [ -z "$GRADLEW" ]; then
-            echo "ERROR: gradlew was not found in the ZIP file."
+          if [ -z "$SETTINGS" ]; then
+            echo "ERROR: settings.gradle was not found."
             exit 1
           fi
 
-          PROJECT_DIR=$(dirname "$GRADLEW")
+          PROJECT_DIR=$(dirname "$SETTINGS")
+
+          if [ ! -f "$PROJECT_DIR/build.gradle" ] && [ ! -f "$PROJECT_DIR/build.gradle.kts" ]; then
+            echo "ERROR: Root build.gradle was not found."
+            exit 1
+          fi
+
+          if [ ! -d "$PROJECT_DIR/app" ]; then
+            echo "ERROR: app folder was not found."
+            exit 1
+          fi
+
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Android project found at: $PROJECT_DIR"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
 
       - name: Apply app logo
         run: |
+          python3 -m pip install Pillow
+
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
+          from PIL import Image
           import sys
-          import subprocess
 
           logo = Path("logo.png")
 
           if not logo.exists():
-              print("ERROR: logo.png was not found in repository root.")
+              print("ERROR: logo.png not found.")
               sys.exit(1)
-
-          try:
-              from PIL import Image
-          except ImportError:
-              subprocess.check_call([sys.executable, "-m", "pip", "install", "Pillow"])
-              from PIL import Image
 
           manifests = list(Path("extracted").glob("**/src/main/AndroidManifest.xml"))
 
           if not manifests:
-              print("ERROR: AndroidManifest.xml was not found.")
+              print("ERROR: AndroidManifest.xml not found.")
               sys.exit(1)
 
           manifest = manifests[0]
@@ -115,41 +119,35 @@ jobs:
           adaptive_folder = res / "mipmap-anydpi-v26"
           adaptive_folder.mkdir(parents=True, exist_ok=True)
 
-          adaptive = '''<?xml version="1.0" encoding="utf-8"?>
+          adaptive = ''' + "'''" + '''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@android:color/white"/>
               <foreground android:drawable="@mipmap/ic_launcher"/>
           </adaptive-icon>
-          '''
+          ''' + "'''" + '''
 
           for name in ["ic_launcher.xml", "ic_launcher_round.xml"]:
               (adaptive_folder / name).write_text(adaptive)
 
           tree = ET.parse(manifest)
-          root = tree.getroot()
-          android_ns = "{http://schemas.android.com/apk/res/android}"
-
-          application = root.find("application")
+          application = tree.getroot().find("application")
 
           if application is None:
               print("ERROR: application element not found.")
               sys.exit(1)
 
-          application.set(android_ns + "icon", "@mipmap/ic_launcher")
-          application.set(android_ns + "roundIcon", "@mipmap/ic_launcher_round")
+          ns = "{http://schemas.android.com/apk/res/android}"
+          application.set(ns + "icon", "@mipmap/ic_launcher")
+          application.set(ns + "roundIcon", "@mipmap/ic_launcher_round")
 
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
 
           print("App logo applied successfully.")
           PY
 
-      - name: Make Gradle executable
-        run: chmod +x "$PROJECT_DIR/gradlew"
-
       - name: Build APK
         run: |
-          cd "$PROJECT_DIR"
-          ./gradlew assembleDebug --stacktrace
+          gradle -p "$PROJECT_DIR" assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
