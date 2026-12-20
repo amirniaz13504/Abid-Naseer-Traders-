@@ -1,0 +1,1913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b4d">
+<title>Abid Naseer Traders</title>
+<style>
+:root{
+  --green:#0b6e4f;
+  --green-bright:#12946a;
+  --teal:#0f766e;
+  --accent:#f59e0b;
+  --accent-soft:#fffbeb;
+  --bg:#f2f6f8;
+  --bg-grad:radial-gradient(circle at 0% 0%, #e0f7ef 0%, #f2f6f8 45%, #eef2ff 100%);
+  --ink:#0f172a;
+  --muted:#526071;
+  --line:#dbe4ec;
+  --card:#ffffff;
+  --red:#d92d20;
+  --red-soft:#fef3f2;
+  --blue:#1d4ed8;
+  --shadow:0 6px 20px rgba(15,23,42,0.06);
+  --shadow-hover:0 10px 26px rgba(11,110,79,0.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-grad);background-attachment:fixed;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{
+  background:linear-gradient(135deg,#064e3b 0%,#0b6e4f 48%,#0f766e 100%);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 4px 18px rgba(6,78,59,0.28);
+  border-bottom:3px solid var(--accent);
+}
+h1{font-size:21px;margin:0;letter-spacing:-.2px;font-weight:800}
+header small{opacity:.9;color:#d1fae5;font-weight:500}
+header .secondary{background:rgba(255,255,255,0.16);color:#ffffff;border:1px solid rgba(255,255,255,0.28);backdrop-filter:blur(4px)}
+header .secondary:hover{background:rgba(255,255,255,0.26)}
+.wrap{max-width:1220px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+button,.btn{
+  border:0;
+  border-radius:10px;
+  padding:10px 14px;
+  background:linear-gradient(135deg,#0b6e4f 0%,#0f766e 100%);
+  color:white;
+  font-weight:650;
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .15s ease,filter .15s ease;
+  box-shadow:0 2px 8px rgba(11,110,79,0.18);
+}
+button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 12px rgba(11,110,79,0.24)}
+button:active,.btn:active{transform:translateY(0)}
+nav button{
+  white-space:nowrap;
+  background:#ffffff;
+  color:#1e3a34;
+  border:1px solid var(--line);
+  box-shadow:0 1px 3px rgba(15,23,42,0.05);
+}
+nav button:hover{background:#ecfdf5;border-color:#86efac;color:#065f46}
+nav button.active{
+  background:linear-gradient(135deg,#0b6e4f 0%,#10b981 100%);
+  color:white;
+  border-color:transparent;
+  box-shadow:0 4px 12px rgba(16,185,129,0.3);
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+  transition:box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{border-color:#c6d6e2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-bottom:15px}
+.grid .card{
+  margin-bottom:0;
+  border-top:4px solid var(--green-bright);
+  background:linear-gradient(180deg,#ffffff 0%,#f8fcfa 100%);
+}
+.grid .card:nth-child(2){border-top-color:#0284c7;background:linear-gradient(180deg,#ffffff 0%,#f4faff 100%)}
+.grid .card:nth-child(3){border-top-color:#f59e0b;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)}
+.grid .card:nth-child(4){border-top-color:#7c3aed;background:linear-gradient(180deg,#ffffff 0%,#faf7ff 100%)}
+.metric{font-size:24px;font-weight:800;margin-top:6px;color:#0f172a;letter-spacing:-.3px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:145px}
+label{font-size:12.5px;font-weight:600;color:#475569}
+input,select,textarea{
+  width:100%;
+  padding:10px 11px;
+  border:1.5px solid #cbd5e1;
+  border-radius:9px;
+  background:#ffffff;
+  color:var(--ink);
+  font:inherit;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#10b981;
+  box-shadow:0 0 0 3px rgba(16,185,129,0.18);
+}
+input[type=checkbox]{width:auto;accent-color:#0b6e4f}
+table{width:100%;border-collapse:collapse;min-width:650px}
+.amt-pos{color:#047857;font-weight:700}
+.amt-neg{color:#b42318;font-weight:700}
+.amt-bal{font-weight:750;color:#0f172a}
+.ledger-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:13px;border-bottom:2px solid #d1fae5}
+.ledger-brand{display:flex;align-items:center;gap:10px}
+.ledger-logo{
+  width:44px;height:44px;border-radius:11px;
+  background:linear-gradient(135deg,#064e3b 0%,#10b981 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:.5px;flex:0 0 auto;
+  box-shadow:0 3px 10px rgba(16,185,129,0.3);
+  border:2px solid #f59e0b;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.ledger-brand-title{font-weight:800;font-size:15px;color:#064e3b}
+.ledger-brand-sub{font-size:12px;color:var(--muted)}
+.ledger-customer-mid{text-align:center;font-size:20px;font-weight:800;color:var(--ink)}
+.ledger-actions{display:flex;justify-content:flex-end;gap:8px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 9px;font-size:14px}
+th{color:#0f3d2e;font-weight:700;background:linear-gradient(180deg,#eef8f4 0%,#e6f4ee 100%);font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+tbody tr:hover{background:#f8fcfa}
+.tablewrap{overflow:auto;border-radius:10px;border:1px solid var(--line)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.secondary{
+  background:#eff6f3;
+  color:#0f4c3a;
+  border:1px solid #cce3d9;
+  box-shadow:none;
+}
+.secondary:hover{background:#dff2ea;color:#064e3b;box-shadow:none}
+.danger{
+  background:var(--red-soft);
+  color:var(--red);
+  border:1px solid #fecdca;
+  box-shadow:none;
+}
+.danger:hover{background:#fee4e2;box-shadow:none}
+.hidden{display:none!important}
+h2{font-size:18px;margin:0 0 12px;color:#064e3b;font-weight:750;letter-spacing:-.2px}
+.notice{
+  background:var(--accent-soft);
+  border:1px solid #fde68a;
+  border-left:4px solid var(--accent);
+  color:#78350f;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:13px;
+  margin:14px 0;
+}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:12px;font-weight:500}
+@media(max-width:600px){.wrap{padding:10px}header{padding:13px}.card{padding:13px}h1{font-size:17px}}
+@media print{
+  body{background:white!important;margin:0!important}
+  header,nav,footer,#localNotice,.no-print{display:none!important}
+  .wrap{max-width:100%!important;padding:0!important}
+  .card{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  table{min-width:0!important;width:100%!important}
+  .tablewrap{border:0!important}
+}
+</style></head>
+<body>
+<header><div><h1>Abid Naseer Traders</h1><small id="subhead">Cement Distribution Management</small></div><div class="actions"><button class="secondary" id="langBtn">اردو</button><button class="secondary" id="backupBtn">Backup</button></div></header>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="notice" id="localNotice">This first version saves data in this browser on this device. Use Backup / Restore to move data between your phone and computer. Automatic cloud sync is not enabled.</div>
+</div><footer>Abid Naseer Traders · Business Management</footer>
+<input type="file" id="restoreFile" accept="application/json" class="hidden">
+<script>
+const $=s=>document.querySelector(s), today=()=>new Date().toISOString().slice(0,10);
+const blank=()=>({customers:[],sales:[],payments:[],stock:[],vendor:[],supplierPurchases:[],supplierPayments:[],receiverOutflows:[],receiverTransfers:[],truckAccounts:[],truckLoads:[],truckKaraya:[],settings:{brand:'Pakcem Cement'}});
+let db=(()=>{try{const saved=localStorage.getItem('ant_db');return saved?{...blank(),...JSON.parse(saved)}:blank()}catch(e){return blank()}})(), lang='en', page='home';
+db.receiverOutflows=db.receiverOutflows||[];
+db.receiverTransfers=db.receiverTransfers||[];
+db.truckKaraya=db.truckKaraya||[];
+db.truckAccounts=db.truckAccounts||[];
+db.truckLoads=db.truckLoads||[];
+db.suppliers=db.suppliers||[];
+db.supplierPurchases=db.supplierPurchases||[];
+db.supplierPayments=db.supplierPayments||[];
+db.items=(db.items||[{name:'Pakcem Cement',unit:'bags'}]).map(x=>typeof x==='string'?{name:x,unit:'bags'}:{name:x.name||x,unit:x.unit||'bags'});
+const DEFAULT_RECEIVERS=['Amir','Abid Bhai','Mumtaz Bhai','Online'];
+function normalizeReceivers(){
+  if(!Array.isArray(db.receivers)||!db.receivers.length)db.receivers=[...DEFAULT_RECEIVERS];
+  let map=new Map();
+  for(let r of db.receivers){
+    let clean=String(r||'').trim();
+    if(clean&&!map.has(clean.toLowerCase()))map.set(clean.toLowerCase(),clean);
+  }
+  db.receivers=[...map.values()];
+  if(!db.receivers.length)db.receivers=[...DEFAULT_RECEIVERS];
+}
+normalizeReceivers();
+const getReceivers=()=>(normalizeReceivers(),db.receivers);
+function fmtPaidFrom(accName){
+  let clean=receiverName(accName||'Online');
+  let low=clean.toLowerCase();
+  if(lang==='ur'){
+    let prefix=(low.includes('bank')||low.includes('easypaisa')||low.includes('jazzcash')||low.includes('online'))?'ادائیگی بذریعہ ':'ادائیگی از ';
+    return prefix+clean;
+  }
+  let prefix=(low.includes('bank')||low.includes('easypaisa')||low.includes('jazzcash'))?'Paid through ':'Paid from ';
+  return prefix+clean;
+}
+const receiverName=r=>{
+  let raw=({'Amir by hand':'Amir','Abid Bhai by hand':'Abid Bhai','Mumtaz Bhai by hand':'Mumtaz Bhai'}[r]||r||'Online');
+  let list=getReceivers();
+  let found=list.find(x=>x.toLowerCase()===String(raw).toLowerCase());
+  return found||raw;
+};
+function addReceiverAccount(name){
+  let clean=String(name||'').trim();
+  if(!clean)return false;
+  let list=getReceivers();
+  if(list.some(r=>r.toLowerCase()===clean.toLowerCase())){alert(lang==='ur'?'یہ اکاؤنٹ پہلے سے موجود ہے':'Receiver account already exists');return false;}
+  db.receivers.push(clean);
+  save();
+  return true;
+}
+function renameReceiverAccount(oldName, newName){
+  let clean=String(newName||'').trim();
+  if(!clean)return false;
+  let list=getReceivers();
+  if(clean.toLowerCase()===String(oldName).toLowerCase())return false;
+  if(list.some(r=>r.toLowerCase()===clean.toLowerCase())){
+    alert(lang==='ur'?'یہ اکاؤنٹ پہلے سے موجود ہے':'Receiver account already exists');
+    return false;
+  }
+  db.receivers=list.map(r=>r===oldName?clean:r);
+  (db.payments||[]).forEach(x=>{if(receiverName(x.receiver)===oldName)x.receiver=clean;});
+  (db.supplierPayments||[]).forEach(x=>{if(receiverName(x.receiver||'Online')===oldName)x.receiver=clean;});
+  (db.receiverOutflows||[]).forEach(x=>{if(receiverName(x.receiver)===oldName)x.receiver=clean;});
+  (db.receiverTransfers||[]).forEach(x=>{if(x.from===oldName)x.from=clean;if(x.to===oldName)x.to=clean;});
+  (db.truckKaraya||[]).forEach(x=>{if(x.receiver && receiverName(x.receiver)===oldName)x.receiver=clean;});
+  save();
+  return true;
+}
+function deleteReceiverAccount(name){
+  let list=getReceivers();
+  if(list.length<=1){alert(lang==='ur'?'کم از کم ایک اکاؤنٹ ہونا ضروری ہے':'At least one receiver account is required');return false;}
+  db.receivers=list.filter(r=>r!==name);
+  save();
+  return true;
+}
+const outflowTypes=['Bank Deposit','Online'];
+const receiverTransfers=()=>db.receiverTransfers||(db.receiverTransfers=[]);
+const T={
+en:{receiverAccounts:'Receiver accounts',receivers:'Receiver accounts',receiver:'Payment received by',outgoing:'Money paid out',paidFrom:'Paid from receiver',purpose:'Payment purpose',bankDeposit:'Bank Deposit',online:'Online',deposit:'Deposit',owner:'Given to Abid Bhai (Owner)',salary:'Salary',generalExpenses:'General expenses',truckKaraya:'Truck Karaya',
+truckKarayaMenu:'Trucks',
+tripKaraya:'Trip Karaya',
+receivedFromCustomer:'Received from customer',
+receivedFromReceiver:'Received from receiver',
+karayaBalance:'Karaya balance / due',
+driverVehicle:'Truck / Driver',
+tripDate:'Trip date',
+karayaReceived:'Karaya received',
+karayaEntry:'Add trip / receipt',
+totalKaraya:'Total trip Karaya',
+totalKarayaReceived:'Total Karaya received',
+totalKarayaDue:'Pending Karaya',
+receivedFrom:'Received from',
+karayaSummary:'Trip & receipt summary',
+truckAccounts:'Truck accounts',
+addTruckAccount:'Add truck account',
+truckAccountName:'Account / Owner name',
+truckNumbers:'Truck numbers (comma separated)',
+truckAccount:'Truck account',
+truckNo:'Truck #',
+trucksCount:'Number of trucks (same date & owner)',
+selectTrucksHint:'Select trucks (for 1 or multiple trucks on the same date)',
+receivedFromTruck:'Received from truck',
+truckRequired:'Select at least one truck',
+openingKarayaDue:'Opening remaining Karaya',
+manageAccount:'Open account',
+backToTrucks:'← Truck accounts',
+truckAccountRequired:'Select or create a truck account',
+truckAccountAdded:'Truck account added',
+truckLoading:'Truck loading / dispatch',
+loadTruckBtn:'Load & dispatch truck',
+truckLoadedMsg:'Truck loaded into stock & vendor account updated',
+unloadDispatchBtn:'Unload / reverse',
+confirmUnloadDispatch:'Unload/reverse this truck dispatch? This will remove its stock entry and vendor purchase record.',
+unloadDispatchBlocked:'Cannot unload/reverse because {count} bag(s) from this dispatch have already been sold/unloaded to customers.',
+dispatchUnloadedMsg:'Dispatch unloaded and reversed.',
+selectLoadedTruck:'Select loaded truck (remaining bags)',
+noLoadedTruckAvail:'No loaded trucks with remaining bags',
+truckNotUnloadedErr:'This truck still has {rem} bags left to unload and cannot be loaded/dispatched again.',
+unloadQtyExceedErr:'Unload quantity ({qty}) exceeds remaining bags ({rem}) on truck {truck}.',
+truckLoadRequired:'Select a truck (must be added to a truck account first)',
+newItemOption:'+ New item...',
+newItemNameLabel:'New item name',
+newItemUnitLabel:'Unit',
+newItemSkuLabel:'Code / SKU (optional)',
+newItemRateLabel:'Default rate / bag (optional)',
+newItemNotesLabel:'Details / notes',
+productsCatalog:'Products / items',
+addProductBtn:'Add product',
+remainingBagsCol:'Remaining bags',
+loadedBagsCol:'Loaded bags',
+unloadedBagsCol:'Unloaded bags',
+truckStatusCol:'Status',
+statusActive:'Loading / Unloading',
+statusCompleted:'Completed',
+receivedByOwner:'Received by vehicle owner / receiver',
+addTrucksToAccount:'Add trucks to this account',
+addTrucksBtn:'Add trucks',
+trucksAdded:'Trucks added to account',
+enterTrucksRequired:'Enter at least one truck number',
+confirmDeleteTruckAccount:'Delete this truck account? Trips under it will remain unlinked.',other:'Other',receivedTotal:'Total received',paidTotal:'Total paid out',available:'Available balance',receiverLedger:'Receiver account ledger',search:'Search',searchEntries:'Search entries',searchName:'Search by name',entryDate:'Entry created on',clear:'Clear filters',unknown:'Not recorded (older entry)',home:'Dashboard',customers:'Customers',transactions:'Transactions',addOrder:'Add order',addPaymentReceived:'Add payment received',sales:'Sales',payments:'Payments',stock:'Stock',vendor:'Vendor/Product',vendorHeading:'Add Vendor',supplierName:'Vendor name',supplierPurchase:'Bought',stockSuppliers:'Stock & Vendor',supplierPayment:'Pay vendor',vendorPaymentRecord:'Vendor Payment Record',supplierDue:'Vendor payable',
+balanceCol:'Balance',
+statusDue:'Due',
+statusAdvance:'Advance',
+statusSettled:'Settled',totalSupplierDue:'Total vendor payable',supplierList:'Vendor list',supplierStatement:'Vendor statement',payFromOnline:'Paid from account (Online)',autoAddStock:'Auto-add to Stock on hand',purchase:'Stock received',reports:'Reports',name:'Customer name',phone:'Phone',area:'Area',save:'Save',date:'Date',customer:'Customer',qty:'Bags',rate:'Rate / bag',amount:'Amount',signedAmt:'Amount / Impact',notes:'Notes',add:'Add record',type:'Type',cash:'Cash',bank:'Bank',easypaisa:'Easypaisa',description:'Description',received:'Payment received',balance:'Outstanding',debit:'Debit',credit:'Credit',itemCol:'Item',receiverCol:'Receiver',totalSales:'Total sales',totalReceived:'Payments received',stockIn:'Stock received',stockOut:'Stock sold',onHand:'Stock on hand',recent:'Recent activity',allCustomers:'Customer list',statement:'Customer statement',from:'From',to:'To',run:'Show report',export:'Export CSV',restore:'Restore backup',backup:'Download backup',no:'No records yet',opening:'Opening balance',direction:'Entry type',adjust:'Stock adjustment',language:'Language',delete:'Delete',confirm:'Delete this record?',confirmDeleteCustomer:'Delete this customer? Their sales and payment history will stay in records.',
+confirmDeleteSupplier:'Delete this vendor? Their purchase and payment history will stay in records.',
+delSupStep2:'This vendor still has a payable balance of {bal} ({purchases} purchases, {pays} payments). Are you sure you want to continue?',
+delSupTypeName:'Type the exact vendor name "{name}" to confirm deletion:',
+delSupMismatch:'Vendor name did not match. Deletion cancelled.',
+delSupDeleted:'Vendor deleted.',
+delCustStep2:'This customer still has an outstanding balance of {bal} ({sales} sales, {pays} payments). Are you sure you want to continue?',
+delCustTypeName:'Type the exact customer name "{name}" to confirm deletion:',
+delCustMismatch:'Customer name did not match. Deletion cancelled.',
+delCustDeleted:'Customer deleted.',customerExists:'A customer with this name already exists.',customerRequired:'Select a customer',choose:'Choose',sale:'Sale',payment:'Payment',qtyRequired:'Quantity must be greater than zero',ledger:'Ledger',totalDue:'Total payment which we will get',totalPayable:'Total payment which we will pay',totalCustomers:'Total customers',stockOnHand:'Stock on hand',lastEntries:'Last entries I entered',bags:'bags',saved:'Saved',customerAdded:'Customer added',all:'All customers',print:'Print',reportRange:'Report period',income:'Money in',outflow:'Money out',net:'Net movement',stockReport:'Stock summary',customerReport:'Customer balances',customerLedgerReport:'Customer ledger',stockLedgerReport:'Stocks ledger (Buy & Sale)',receiverDateLedgerReport:'Receiver ledger by specific date',reportCustomerLedger:'Customer ledger',reportReceiverLedger:'Receiver ledger',reportSupplierLedger:'Vendor ledger',reportDateEntries:'Date-wise entries',reportReceivingEntries:'Receiving entries',reportSalesEntries:'Sales entries',reportTruckKarayaLedger:'Truck Karaya ledger',supplierReport:'Vendor balances',onlineBalance:'Online balance',buyBags:'Buy (Bags)',saleBags:'Sale (Bags)',runningBags:'Running balance (Bags)',specificDate:'Specific date',allDates:'All dates',allReceivers:'All receivers',party:'Party / Details',inflow:'Inflow',outflowCol:'Outflow',netBalance:'Net balance',item:'Item / Brand',itemPlaceholder:'e.g. Pakcem Cement',itemRequired:'Enter or select stock item name',supplierOptional:'Vendor (optional)',stockItems:'Stock items',addItem:'Add stock item',itemName:'Item / brand name',unit:'Unit',unitPlaceholder:'e.g. bags, tons, boxes',itemAdded:'Stock item added',itemExists:'Item already exists',itemDeleted:'Stock item deleted',confirmDeleteItem:'Delete this stock item?',noStockAlert:'There is no stock available. Entry cannot be saved.',exceedStockAlert:'Quantity ({qty}) is greater than remaining stock ({avail} bags). Entry cannot be saved.'},
+ur:{receiverAccounts:'وصولی وصول کرنے والوں کے اکاؤنٹس',receivers:'وصول کنندگان کے اکاؤنٹس',receiver:'رقم کس نے وصول کی؟',outgoing:'رقم کی ادائیگی',paidFrom:'کس وصول کنندہ کے اکاؤنٹ سے؟',purpose:'ادائیگی کا مقصد',bankDeposit:'بینک میں جمع',online:'آن لائن',deposit:'جمع کروائی',owner:'عبید بھائی (مالک) کو دی',salary:'تنخواہ',generalExpenses:'عمومی اخراجات',truckKaraya:'ٹرک کرایہ',
+truckKarayaMenu:'ٹرک',
+tripKaraya:'ٹرپ کرایہ',
+receivedFromCustomer:'گاہک سے وصولی',
+receivedFromReceiver:'وصول کنندہ سے وصولی',
+karayaBalance:'بقایا کرایہ',
+driverVehicle:'ٹرک / ڈرائیور',
+tripDate:'ٹرپ کی تاریخ',
+karayaReceived:'وصول شدہ کرایہ',
+karayaEntry:'ٹرپ / وصولی درج کریں',
+totalKaraya:'کل ٹرپ کرایہ',
+totalKarayaReceived:'کل وصول شدہ کرایہ',
+totalKarayaDue:'واجب الادا کرایہ',
+receivedFrom:'کس سے وصول ہوا',
+karayaSummary:'ٹرپ اور وصولی کا خلاصہ',
+truckAccounts:'ٹرک اکاؤنٹس',
+addTruckAccount:'ٹرک اکاؤنٹ شامل کریں',
+truckAccountName:'اکاؤنٹ / مالک کا نام',
+truckNumbers:'ٹرک نمبرز (کاما سے الگ کریں)',
+truckAccount:'ٹرک اکاؤنٹ',
+truckNo:'ٹرک نمبر',
+trucksCount:'ٹرکوں کی تعداد (ایک ہی تاریخ اور مالک)',
+selectTrucksHint:'ٹرک منتخب کریں (ایک ہی تاریخ میں ایک یا زیادہ ٹرک)',
+receivedFromTruck:'کس ٹرک سے وصول ہوا',
+truckRequired:'کم از کم ایک ٹرک منتخب کریں',
+openingKarayaDue:'ابتدائی بقایا کرایہ',
+manageAccount:'اکاؤنٹ کھولیں',
+backToTrucks:'← ٹرک اکاؤنٹس',
+truckAccountRequired:'ٹرک اکاؤنٹ منتخب کریں یا بنائیں',
+truckAccountAdded:'ٹرک اکاؤنٹ شامل ہوگیا',
+truckLoading:'ٹرک لوڈنگ / روانگی',
+loadTruckBtn:'ٹرک لوڈ کریں',
+truckLoadedMsg:'ٹرک اسٹاک میں لوڈ ہوگیا اور وینڈر اکاؤنٹ اپ ڈیٹ ہوگیا',
+unloadDispatchBtn:'ان لوڈ / واپس',
+confirmUnloadDispatch:'کیا آپ اس ٹرک کی روانگی ان لوڈ/ختم کرنا چاہتے ہیں؟ اس سے اسٹاک اور وینڈر خریداری کا اندراج ختم ہو جائے گا۔',
+unloadDispatchBlocked:'ان لوڈ نہیں ہو سکتا کیونکہ اس لوڈ سے {count} بیگ پہلے ہی گاہکوں کو فروخت ہو چکے ہیں۔',
+dispatchUnloadedMsg:'ٹرک لوڈ ان لوڈ/ختم کر دیا گیا۔',
+selectLoadedTruck:'لوڈ شدہ ٹرک منتخب کریں (باقی بیگ)',
+noLoadedTruckAvail:'کوئی لوڈ شدہ ٹرک باقی بیگز کے ساتھ موجود نہیں',
+truckNotUnloadedErr:'اس ٹرک میں ابھی {rem} بیگ باقی ہیں، مکمل ان لوڈ ہونے تک دوبارہ لوڈ نہیں ہو سکتا۔',
+unloadQtyExceedErr:'ان لوڈ مقدار ({qty}) ٹرک {truck} کے باقی بیگز ({rem}) سے زیادہ ہے۔',
+truckLoadRequired:'ٹرک منتخب کریں (پہلے ٹرک اکاؤنٹ میں شامل ہونا ضروری ہے)',
+newItemOption:'+ نیا آئٹم...',
+newItemNameLabel:'نئے آئٹم کا نام',
+newItemUnitLabel:'اکائی (یونٹ)',
+newItemSkuLabel:'کوڈ / SKU (اختیاری)',
+newItemRateLabel:'ڈیفالٹ ریٹ / بیگ (اختیاری)',
+newItemNotesLabel:'تفصیل / نوٹس',
+productsCatalog:'مصنوعات / آئٹمز',
+addProductBtn:'پروڈکٹ شامل کریں',
+remainingBagsCol:'باقی بیگ',
+loadedBagsCol:'لوڈ شدہ بیگ',
+unloadedBagsCol:'ان لوڈ شدہ بیگ',
+truckStatusCol:'حالت',
+statusActive:'ان لوڈنگ جاری',
+statusCompleted:'مکمل',
+receivedByOwner:'گاڑی کے مالک یا وصول کنندہ نے وصول کیا',
+addTrucksToAccount:'اس اکاؤنٹ میں مزید ٹرک شامل کریں',
+addTrucksBtn:'ٹرک شامل کریں',
+trucksAdded:'اکاؤنٹ میں ٹرک شامل ہوگئے',
+enterTrucksRequired:'کم از کم ایک ٹرک نمبر درج کریں',
+confirmDeleteTruckAccount:'کیا یہ ٹرک اکاؤنٹ حذف کریں؟',other:'دیگر',receivedTotal:'کل وصولی',paidTotal:'کل ادا شدہ رقم',available:'موجودہ بیلنس',receiverLedger:'وصول کنندہ کا کھاتہ',search:'تلاش کریں',searchEntries:'اندراجات تلاش کریں',searchName:'نام سے تلاش کریں',entryDate:'اندراج درج کرنے کی تاریخ',clear:'فلٹر ختم کریں',unknown:'پرانے اندراج میں محفوظ نہیں',home:'ڈیش بورڈ',customers:'گاہک',transactions:'لین دین',addOrder:'آرڈر شامل کریں',addPaymentReceived:'وصولی درج کریں',sales:'سیل',payments:'وصولیاں',stock:'اسٹاک',vendor:'وینڈر / پروڈکٹ',vendorHeading:'وینڈر شامل کریں',supplierName:'وینڈر کا نام',supplierPurchase:'خریداری',stockSuppliers:'اسٹاک اور وینڈرز',supplierPayment:'وینڈر کو ادائیگی',vendorPaymentRecord:'وینڈر کو ادائیگی کا ریکارڈ',supplierDue:'وینڈر واجب الادا',
+balanceCol:'بیلنس',
+statusDue:'واجب الادا',
+statusAdvance:'ایڈوانس',
+statusSettled:'برابر',totalSupplierDue:'کل وینڈر واجب الادا',supplierList:'وینڈرز کی فہرست',supplierStatement:'وینڈر کھاتہ',payFromOnline:'ادائیگی کا اکاؤنٹ (آن لائن)',autoAddStock:'اسٹاک میں خودکار شامل کریں',purchase:'اسٹاک موصول',reports:'رپورٹس',name:'گاہک کا نام',phone:'فون',area:'علاقہ',save:'محفوظ کریں',date:'تاریخ',customer:'گاہک',qty:'بیگ',rate:'فی بیگ ریٹ',amount:'رقم',signedAmt:'رقم / اثر',notes:'تفصیل',add:'اندراج شامل کریں',type:'قسم',cash:'نقد',bank:'بینک',easypaisa:'ایزی پیسہ',description:'تفصیل',received:'وصول شدہ رقم',balance:'بقایا',debit:'ڈیبٹ',credit:'کریڈٹ',itemCol:'آئٹم',receiverCol:'وصول کنندہ',totalSales:'کل سیل',totalReceived:'کل وصولیاں',stockIn:'موصولہ اسٹاک',stockOut:'فروخت شدہ اسٹاک',onHand:'موجودہ اسٹاک',recent:'حالیہ اندراجات',allCustomers:'گاہکوں کی فہرست',statement:'گاہک کا کھاتہ',from:'شروع',to:'اختتام',run:'رپورٹ دکھائیں',export:'CSV ڈاؤن لوڈ',restore:'بیک اپ بحال کریں',backup:'بیک اپ ڈاؤن لوڈ',no:'ابھی کوئی اندراج نہیں',opening:'ابتدائی بقایا',direction:'اندراج کی قسم',purchase:'اسٹاک موصول',adjust:'اسٹاک کی درستگی',language:'زبان',delete:'حذف',confirm:'کیا یہ اندراج حذف کریں؟',confirmDeleteCustomer:'کیا اس گاہک کو حذف کریں؟ سیل اور وصولی کا ریکارڈ محفوظ رہے گا۔',
+confirmDeleteSupplier:'کیا اس وینڈر کو حذف کریں؟ خریداری اور ادائیگی کا ریکارڈ محفوظ رہے گا۔',
+delSupStep2:'اس وینڈر کا واجب الادا بقایا {bal} ہے ({purchases} خریداریاں، {pays} ادائیگیاں)۔ کیا آپ واقعی آگے بڑھنا چاہتے ہیں؟',
+delSupTypeName:'حذف کرنے کی تصدیق کے لیے وینڈر کا پورا نام "{name}" لکھیں:',
+delSupMismatch:'نام درست نہیں ملا۔ حذف کرنا منسوخ کر دیا گیا۔',
+delSupDeleted:'وینڈر حذف ہوگیا۔',
+delCustStep2:'اس گاہک کا بقایا {bal} ہے ({sales} سیل، {pays} وصولیاں)۔ کیا آپ واقعی آگے بڑھنا چاہتے ہیں؟',
+delCustTypeName:'حذف کرنے کی تصدیق کے لیے گاہک کا پورا نام "{name}" لکھیں:',
+delCustMismatch:'نام درست نہیں ملا۔ حذف کرنا منسوخ کر دیا گیا۔',
+delCustDeleted:'گاہک حذف ہوگیا۔',customerExists:'اس نام کا گاہک پہلے سے موجود ہے۔',customerRequired:'گاہک منتخب کریں',choose:'منتخب کریں',sale:'سیل',payment:'وصولی',qtyRequired:'تعداد صفر سے زیادہ ہونی چاہیے',ledger:'کھاتہ',totalDue:'کل وصول ہونے والی رقم',totalPayable:'کل ادا کرنے والی رقم',totalCustomers:'کل گاہک',stockOnHand:'موجودہ اسٹاک',lastEntries:'میرے آخری اندراجات',bags:'بیگ',saved:'محفوظ ہوگیا',customerAdded:'گاہک شامل ہوگیا',all:'تمام گاہک',print:'پرنٹ',reportRange:'رپورٹ کی مدت',income:'آمدن',outflow:'اخراجات',net:'خالص تبدیلی',stockReport:'اسٹاک خلاصہ',customerReport:'گاہکوں کے بقایا جات',customerLedgerReport:'گاہکوں کا کھاتہ',stockLedgerReport:'اسٹاک کھاتہ (خرید و فروخت)',receiverDateLedgerReport:'مخصوص تاریخ کے مطابق وصول کنندہ کھاتہ',reportCustomerLedger:'گاہک کا کھاتہ',reportReceiverLedger:'وصول کنندہ کا کھاتہ',reportSupplierLedger:'وینڈر کا کھاتہ',reportDateEntries:'تاریخ کے مطابق اندراجات',reportReceivingEntries:'وصولی کے اندراجات',reportSalesEntries:'سیل کے اندراجات',reportTruckKarayaLedger:'ٹرک کرایہ کھاتہ',supplierReport:'وینڈرز کے واجب الادا',onlineBalance:'آن لائن بیلنس',buyBags:'خرید (بیگ)',saleBags:'فروخت (بیگ)',runningBags:'موجودہ بیلنس (بیگ)',specificDate:'مخصوص تاریخ',allDates:'تمام تاریخیں',allReceivers:'تمام اکاؤنٹس',party:'تفصیل',inflow:'آمد',outflowCol:'اخراج',netBalance:'خالص بیلنس',item:'آئٹم / برانڈ',itemPlaceholder:'مثلاً پاک سیم سیمنٹ',itemRequired:'اسٹاک آئٹم کا نام درج کریں',supplierOptional:'وینڈر (اختیاری)',stockItems:'اسٹاک آئٹمز',addItem:'اسٹاک آئٹم شامل کریں',itemName:'آئٹم / برانڈ کا نام',unit:'اکائی (یونٹ)',unitPlaceholder:'مثلاً بیگ، ٹن، باکس',itemAdded:'اسٹاک آئٹم شامل ہوگیا',itemExists:'یہ آئٹم پہلے سے موجود ہے',itemDeleted:'اسٹاک آئٹم حذف ہوگیا',confirmDeleteItem:'کیا یہ اسٹاک آئٹم حذف کریں؟',noStockAlert:'اسٹاک موجود نہیں ہے۔ اندراج محفوظ نہیں ہو سکتا۔',exceedStockAlert:'مقدار ({qty}) باقی اسٹاک ({avail} بیگ) سے زیادہ ہے۔ اندراج محفوظ نہیں ہو سکتا۔'}
+};
+const t=k=>T[lang][k]||k, money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtDate(d){
+  if(!d)return '';
+  let s=String(d).slice(0,10);
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${m[3]}-${m[2]}-${m[1]}`:s;
+}
+function ledgerHeader(customerTitle, actionsHtml=''){
+  let sub=lang==='ur'?'سیمنٹ ڈسٹری بیوشن':'Cement Distribution';
+  return `<div class="ledger-head">
+    <div class="ledger-brand">
+      <div class="ledger-logo">ANT</div>
+      <div>
+        <div class="ledger-brand-title">Abid Naseer Traders</div>
+        <div class="ledger-brand-sub">${sub}</div>
+      </div>
+    </div>
+    <div class="ledger-customer-mid">${esc(customerTitle)}</div>
+    <div class="ledger-actions no-print">${actionsHtml}</div>
+  </div>`;
+}
+function signedMoney(n){
+  let v=Number(n||0);
+  if(v>0)return `<span class="amt-pos">+${money(v)}</span>`;
+  if(v<0)return `<span class="amt-neg">-${money(Math.abs(v))}</span>`;
+  return `<span class="muted">${money(0)}</span>`;
+}
+const defaultItem=()=>db.settings?.brand||'Pakcem Cement';
+const itemName=x=>(x&&x.item)||defaultItem();
+function normalizeItems(){
+  db.items=(db.items||[]).map(x=>typeof x==='string'?{name:x,unit:'bags',sku:'',defaultRate:0,notes:''}:{name:x.name||'',unit:x.unit||'bags',sku:x.sku||'',defaultRate:Number(x.defaultRate||0),notes:x.notes||''}).filter(x=>x.name);
+  if(!db.items.length)db.items.push({name:defaultItem(),unit:'bags',sku:'',defaultRate:0,notes:''});
+}
+function stockItemsCatalog(){
+  normalizeItems();
+  let map=new Map();
+  for(let it of db.items)map.set(it.name.toLowerCase(),{name:it.name,unit:it.unit||'bags',sku:it.sku||'',defaultRate:Number(it.defaultRate||0),notes:it.notes||'',saved:true});
+  for(let x of db.stock)if(x.item&&!map.has(x.item.toLowerCase()))map.set(x.item.toLowerCase(),{name:x.item,unit:x.unit||'bags',saved:false});
+  for(let x of db.supplierPurchases)if(x.item&&!map.has(x.item.toLowerCase()))map.set(x.item.toLowerCase(),{name:x.item,unit:x.unit||'bags',saved:false});
+  for(let x of db.sales)if(x.item&&!map.has(x.item.toLowerCase()))map.set(x.item.toLowerCase(),{name:x.item,unit:x.unit||'bags',saved:false});
+  return [...map.values()];
+}
+function stockItemsList(){
+  return stockItemsCatalog().map(x=>x.name);
+}
+function itemUnit(name){
+  let clean=(name||'').trim().toLowerCase();
+  let found=stockItemsCatalog().find(x=>x.name.toLowerCase()===clean);
+  return (found&&found.unit)||t('bags');
+}
+function addStockItem(name,unit,meta={}){
+  let clean=(name||'').trim();
+  let cleanUnit=(unit||'').trim()||'bags';
+  if(!clean)return false;
+  normalizeItems();
+  if(db.items.some(i=>i.name.toLowerCase()===clean.toLowerCase())){alert(t('itemExists'));return false;}
+  db.items.push({
+    name:clean,
+    unit:cleanUnit,
+    sku:(meta.sku||'').trim(),
+    defaultRate:Number(meta.defaultRate||0),
+    notes:(meta.notes||'').trim()
+  });
+  save();
+  return true;
+}
+function deleteStockItem(name){
+  normalizeItems();
+  db.items=db.items.filter(i=>i.name.toLowerCase()!==String(name||'').toLowerCase());
+  save();
+}
+function itemOpts(selected=''){
+  let items=stockItemsCatalog();
+  return items.map(i=>`<option value="${esc(i.name)}"${i.name===selected?' selected':''}>${esc(i.name)} (${esc(i.unit)})</option>`).join('');
+}
+function itemDatalist(){
+  return `<datalist id="stockItemList">${stockItemsList().map(i=>`<option value="${esc(i)}"></option>`).join('')}</datalist>`;
+}
+function currentStockBags(item=null){
+  let purchased=db.stock.filter(x=>!item||itemName(x)===item).reduce((a,x)=>a+Number(x.qty||0),0);
+  let sold=db.sales.filter(x=>!item||itemName(x)===item).reduce((a,x)=>a+Number(x.qty||0),0);
+  return purchased-sold;
+}
+function checkStockBeforeSale(qty,item=null){
+  let avail=currentStockBags(item);
+  let q=Number(qty||0);
+  let label=item?` (${item})`:'';
+  if(avail<=0){alert(t('noStockAlert')+label);return false;}
+  if(q>avail){alert(t('exceedStockAlert').replace('{qty}',q).replace('{avail}',avail)+label);return false;}
+  return true;
+}
+function findDuplicateEntry(kind, payload){
+  let d = payload.date;
+  if(!d) return null;
+  if(kind==='sales'){
+    let q = Number(payload.qty||0), r = Number(payload.rate||0), a = Number(payload.amount||0);
+    return (db.sales||[]).find(x=>x.date===d && x.customerId===payload.customerId && (x.item||defaultItem())===(payload.item||defaultItem()) && Number(x.qty||0)===q && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='payments'){
+    let a = Number(payload.amount||0);
+    return (db.payments||[]).find(x=>x.date===d && x.customerId===payload.customerId && receiverName(x.receiver)===receiverName(payload.receiver) && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='stock'){
+    let q = Math.abs(Number(payload.qty||0)), a = Number(payload.amount||0);
+    return (db.stock||[]).find(x=>x.date===d && (x.item||defaultItem())===(payload.item||defaultItem()) && Math.abs(Number(x.qty||0))===q && Number(x.amount||0)===a && (x.supplierId||'')===(payload.supplierId||'')) || null;
+  }
+  if(kind==='supplierPurchase'){
+    let q = Number(payload.qty||0), a = Number(payload.amount||0);
+    return (db.supplierPurchases||[]).find(x=>x.date===d && x.supplierId===payload.supplierId && (x.item||defaultItem())===(payload.item||defaultItem()) && Number(x.qty||0)===q && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='supplierPayment'){
+    let a = Number(payload.amount||0);
+    return (db.supplierPayments||[]).find(x=>x.date===d && x.supplierId===payload.supplierId && receiverName(x.receiver||'Online')===receiverName(payload.receiver||'Online') && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='outflow'){
+    let a = Number(payload.amount||0);
+    return (db.receiverOutflows||[]).find(x=>x.date===d && receiverName(x.receiver)===receiverName(payload.receiver) && (x.purpose||'')===(payload.purpose||'') && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='transfer'){
+    let a = Number(payload.amount||0);
+    return (db.receiverTransfers||[]).find(x=>x.date===d && x.from===payload.from && x.to===payload.to && Number(x.amount||0)===a) || null;
+  }
+  if(kind==='truckKaraya'){
+    let k = Number(payload.karaya||0), fc = Number(payload.fromCustomer||0), fr = Number(payload.fromReceiver||0);
+    return (db.truckKaraya||[]).find(x=>x.date===d && x.accountId===payload.accountId && (x.vehicle||'')===(payload.vehicle||'') && Number(x.karaya||0)===k && Number(x.fromCustomer||0)===fc && Number(x.fromReceiver||0)===fr) || null;
+  }
+  return null;
+}
+function confirmDuplicateWarning(kind, payload){
+  let dup = findDuplicateEntry(kind, payload);
+  if(!dup) return true;
+  let msg = lang==='ur'
+    ? `تنبیہ: ${fmtDate(payload.date)} کی تاریخ میں اسی طرح کا اندراج پہلے سے موجود ہے (${money(dup.amount ?? dup.karaya ?? 0)})۔ کیا آپ پھر بھی محفوظ کرنا چاہتے ہیں؟`
+    : `Warning: A similar entry already exists on ${fmtDate(payload.date)} (${money(dup.amount ?? dup.karaya ?? 0)}). Save anyway?`;
+  return confirm(msg);
+}
+
+function save(){
+  const snapshot=JSON.stringify(db);
+  localStorage.setItem('ant_db',snapshot);
+  // Keep up to 30 automatic local restore points, including a daily checkpoint.
+  try{
+    const key='ant_auto_backups';
+    let items=JSON.parse(localStorage.getItem(key)||'[]');
+    const now=new Date();
+    const day=now.toISOString().slice(0,10);
+    const last=items[items.length-1];
+    if(!last || last.day!==day || last.data!==snapshot){
+      items.push({time:now.toISOString(),day,data:snapshot});
+      if(items.length>30)items=items.slice(-30);
+      localStorage.setItem(key,JSON.stringify(items));
+    }
+  }catch(e){console.warn('Automatic local backup could not be saved',e)}
+}
+function allRegisteredTrucks(){
+  normalizeTruckAccounts();
+  let out=[];
+  for(let acc of db.truckAccounts){
+    for(let tr of (acc.trucks||[])){
+      out.push({accountId:acc.id,accountName:acc.name,truck:tr});
+    }
+  }
+  return out;
+}
+function truckLoadRemaining(loadId){
+  let ld=(db.truckLoads||[]).find(x=>x.id===loadId);
+  if(!ld)return 0;
+  let unloaded=(db.sales||[]).filter(s=>s.truckLoadId===loadId).reduce((a,s)=>a+Number(s.qty||0),0);
+  return Math.max(0,Number(ld.qty||0)-unloaded);
+}
+function truckActiveLoad(truckNo){
+  let tClean=String(truckNo||'').trim().toLowerCase();
+  return (db.truckLoads||[]).find(ld=>String(ld.vehicle||'').trim().toLowerCase()===tClean && truckLoadRemaining(ld.id)>0) || null;
+}
+function loadedTruckOpts(selectedId=''){
+  let loads=(db.truckLoads||[]).filter(ld=>truckLoadRemaining(ld.id)>0);
+  if(!loads.length)return `<option value="">${t('noLoadedTruckAvail')}</option>`;
+  return `<option value="">${t('choose')}</option>`+loads.map(ld=>{
+    let rem=truckLoadRemaining(ld.id);
+    let sel=ld.id===selectedId?' selected':'';
+    return `<option value="${esc(ld.id)}"${sel}>${esc(ld.vehicle)} · ${esc(truckAccountName(ld.accountId))} (${rem} ${t('bags')} · ${esc(itemName(ld))})</option>`;
+  }).join('');
+}
+function saleReceiverOptions(){
+  let owners=allRegisteredTrucks().map(x=>`${x.accountName} (${x.truck} - Owner)`);
+  let recs=getReceivers();
+  return [...recs,...owners];
+}
+
+function sum(a){return a.reduce((x,y)=>x+Number(y.amount||0),0)}
+function customerName(id){return db.customers.find(c=>c.id===id)?.name||'—'}
+function supplierName(id){return db.suppliers.find(s=>s.id===id)?.name||'—'}
+function ledger(c){let sales=db.sales.filter(x=>x.customerId===c.id), pays=db.payments.filter(x=>x.customerId===c.id);return Number(c.opening||0)+sum(sales)-sum(pays)}
+function fmtBalanceStatus(bal, includeLabel=false){
+  let v=Number(bal||0);
+  let lbl=includeLabel?t('balanceCol')+': ':'';
+  if(Math.abs(v)<=0.005)return `<span class="amt-bal muted">${lbl}${money(0)} (${t('statusSettled')})</span>`;
+  if(v>0)return `<span class="amt-bal amt-neg">${lbl}${money(v)} (${t('statusDue')})</span>`;
+  return `<span class="amt-bal amt-pos">${lbl}${money(Math.abs(v))} (${t('statusAdvance')})</span>`;
+}
+function fmtSupplierBalance(bal){
+  return fmtBalanceStatus(bal,true);
+}
+function supplierLedger(s){let purchases=db.supplierPurchases.filter(x=>x.supplierId===s.id), pays=db.supplierPayments.filter(x=>x.supplierId===s.id);return Number(s.opening||0)+sum(purchases)-sum(pays)}
+function karayaReceiverOut(r){
+  return (db.truckKaraya||[]).filter(x=>Number(x.fromReceiver||0)>0&&receiverName(x.receiver)===r).reduce((a,x)=>a+Number(x.fromReceiver||0),0);
+}
+function receiverTotals(r){
+  let transfers=receiverTransfers();
+  let ins=sum(db.payments.filter(x=>receiverName(x.receiver)===r))+sum(transfers.filter(x=>x.to===r));
+  let outs=sum(db.receiverOutflows.filter(x=>x.receiver===r))+sum(transfers.filter(x=>x.from===r))+sum(db.supplierPayments.filter(x=>receiverName(x.receiver||'Online')===r))+karayaReceiverOut(r);
+  return {name:r,ins,outs,balance:ins-outs};
+}
+function customerPicker(name='customerId', required=false, includeNone=false, noneLabel=''){
+  let labelNone = noneLabel || (lang==='ur'?'کوئی نہیں':'None');
+  let optsHtml = (includeNone ? `<option value="">${esc(labelNone)}</option>` : `<option value="">${t('choose')}</option>`)
+    + db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}${c.area?' · '+esc(c.area):''}</option>`).join('');
+  let ph = lang==='ur'?'گاہک تلاش کریں...':'Search customer...';
+  return `<div class="field customer-picker" data-cust-picker="${esc(name)}">
+    <label>${t('customer')}</label>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <input type="search" class="cust-search" placeholder="${ph}" aria-label="${ph}" style="flex:1;min-width:120px">
+      <select name="${esc(name)}"${required?' required':''} style="flex:1.4;min-width:150px">${optsHtml}</select>
+    </div>
+  </div>`;
+}
+function wireCustomerPickers(root=document){
+  root.querySelectorAll('[data-cust-picker]').forEach(box=>{
+    let inp=box.querySelector('.cust-search');
+    let sel=box.querySelector('select');
+    if(!inp||!sel)return;
+    let includeNone=sel.options.length && sel.options[0].value==='' && (sel.options[0].textContent=== (lang==='ur'?'کوئی نہیں':'None'));
+    let allCustomers=db.customers.slice();
+    inp.addEventListener('input',()=>{
+      let q=inp.value.trim().toLowerCase();
+      let prev=sel.value;
+      let filtered=allCustomers.filter(c=>(c.name+' '+(c.area||'')+' '+(c.phone||'')).toLowerCase().includes(q));
+      let firstOpt=includeNone?`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`:`<option value="">${t('choose')}</option>`;
+      sel.innerHTML=firstOpt+filtered.map(c=>`<option value="${c.id}">${esc(c.name)}${c.area?' · '+esc(c.area):''}</option>`).join('');
+      if(prev && [...sel.options].some(o=>o.value===prev)) sel.value=prev;
+      else if(q && filtered.length===1) sel.value=filtered[0].id;
+    });
+  });
+}
+
+function opts(){return `<option value="">${t('choose')}</option>`+db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+function supplierOpts(){return `<option value="">${t('choose')}</option>`+db.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+function nav(){let keys=['home','customers','transactions','truckKaraya','vendor','receivers','reports'];$('#nav').innerHTML=keys.map(k=>`<button class="${page===k?'active':''}" data-page="${k}">${k==='truckKaraya'?t('truckKarayaMenu'):t(k)}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()})}
+function metric(label,value){return `<div class="card"><div class="muted">${label}</div><div class="metric">${value}</div></div>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="muted">${t('no')}</td></tr>`}</tbody></table></div>`}
+function home(){
+  let due=db.customers.reduce((a,c)=>a+ledger(c),0);
+  let supDue=db.suppliers.reduce((a,s)=>a+supplierLedger(s),0);
+  let truckDue=(db.truckAccounts||[]).reduce((a,acc)=>a+truckAccountStats(acc).remaining,0);
+  let totalPayable=supDue+truckDue;
+  let totalCustomers=db.customers.length;
+  let entryStamp=x=>x.createdAt||(x.date+'T00:00:00');
+  let recent=[
+    ...db.sales.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('sale'),who:customerName(x.customerId),amount:x.amount})),
+    ...db.payments.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('payment'),who:customerName(x.customerId),amount:x.amount})),
+    ...db.stock.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('purchase'),who:x.supplierId?supplierName(x.supplierId):itemName(x),amount:x.amount||0})),
+    ...db.supplierPurchases.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('supplierPurchase'),who:supplierName(x.supplierId),amount:x.amount})),
+    ...db.supplierPayments.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('supplierPayment'),who:supplierName(x.supplierId),amount:x.amount})),
+    ...db.receiverOutflows.map(x=>({date:x.date,stamp:entryStamp(x),kind:t('outgoing'),who:x.receiver,amount:x.amount})),
+    ...receiverTransfers().map(x=>({date:x.date,stamp:entryStamp(x),kind:lang==='ur'?'منتقلی':'Transfer',who:x.from+' → '+x.to,amount:x.amount})),
+    ...(db.truckKaraya||[]).map(x=>({date:x.date,stamp:entryStamp(x),kind:t('truckKaraya'),who:truckAccountName(x.accountId),amount:x.karaya||0}))
+  ].sort((a,b)=>String(b.stamp).localeCompare(String(a.stamp))).slice(0,10);
+  let items=stockItemsCatalog();
+  let totalBags=currentStockBags();
+  let stockSub=items.length>1?'<div class="muted">'+items.map(i=>esc(i.name)+': '+currentStockBags(i.name)+' '+esc(i.unit)).join(' · ')+'</div>':'<div class="muted">'+(items[0]?.unit||t('bags'))+'</div>';
+  let stockOnHandHtml=totalBags+' '+t('bags')+stockSub;
+  return `<div class="grid">${metric(t('totalDue'),money(due))}${metric(t('totalCustomers'),totalCustomers)}${metric(t('stockOnHand'),stockOnHandHtml)}</div><section class="card"><h2>${t('lastEntries')}</h2>${table([t('date'),t('type'),t('customer')+' / '+t('vendor'),t('amount')],recent.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.kind)}</td><td>${esc(x.who)}</td><td>${money(x.amount)}</td></tr>`).join(''))}</section>`;
+}
+function customers(){return `<section class="card"><h2>${t('customers')}</h2><form id="customerForm" class="row"><div class="field"><label>${t('name')}</label><input name="name" required></div><div class="field"><label>${t('phone')}</label><input name="phone"></div><div class="field"><label>${t('area')}</label><input name="area"></div><div class="field"><label>${t('opening')}</label><input name="opening" type="number" step=".01" value="0"></div><button>${t('save')}</button></form></section><section class="card"><input id="customerSearch" placeholder="${t('search')}"><div id="customerTable"></div></section>`}
+function fillCustomerTable(q=''){let cs=db.customers.filter(c=>(c.name+' '+c.area+' '+c.phone).toLowerCase().includes(q.toLowerCase()));$('#customerTable').innerHTML=table([t('name'),t('area'),t('phone'),t('balance'),t('ledger')],cs.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.area)}</td><td>${esc(c.phone)}</td><td>${fmtBalanceStatus(ledger(c))}</td><td class="actions"><button class="secondary" data-ledger="${c.id}">${t('ledger')}</button><button class="danger" data-delcust="${c.id}">${t('delete')}</button></td></tr>`).join(''));$('#customerTable').querySelectorAll('[data-ledger]').forEach(b=>b.onclick=()=>showLedger(b.dataset.ledger));$('#customerTable').querySelectorAll('[data-delcust]').forEach(b=>b.onclick=()=>{
+  let cid=b.dataset.delcust;
+  let cust=db.customers.find(x=>x.id===cid);
+  if(!cust)return;
+  if(!confirm(t('confirmDeleteCustomer')))return;
+  let salesCount=db.sales.filter(x=>x.customerId===cid).length;
+  let paysCount=db.payments.filter(x=>x.customerId===cid).length;
+  let bal=ledger(cust);
+  if(Math.abs(bal)>0.005||salesCount>0||paysCount>0){
+    let warnMsg=t('delCustStep2').replace('{bal}',money(bal)).replace('{sales}',salesCount).replace('{pays}',paysCount);
+    if(!confirm(warnMsg))return;
+  }
+  let typed=prompt(t('delCustTypeName').replace('{name}',cust.name));
+  if(typed===null)return;
+  if(typed.trim().toLowerCase()!==String(cust.name||'').trim().toLowerCase()){
+    alert(t('delCustMismatch'));
+    return;
+  }
+  db.customers=db.customers.filter(x=>x.id!==cid);
+  save();
+  fillCustomerTable($('#customerSearch')?.value||'');
+  alert(t('delCustDeleted'));
+})}
+function showLedger(id){let c=db.customers.find(x=>x.id===id);let entries=[...db.sales.filter(x=>x.customerId===id).map(x=>({...x,detail:itemName(x)+(x.qty?' ('+x.qty+' '+itemUnit(x.item)+')':''),delta:Number(x.amount||0)})),...db.payments.filter(x=>x.customerId===id).map(x=>({...x,detail:receiverName(x.receiver),delta:-Number(x.amount||0)}))].sort((a,b)=>a.date.localeCompare(b.date));let bal=Number(c.opening||0);let rows=`<tr><td>—</td><td>${t('opening')}</td><td>—</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`+entries.map(x=>{bal+=x.delta;return `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.detail)}</td><td>${signedMoney(x.delta)}</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`}).join('');$('#app').innerHTML=`<section class="card">${ledgerHeader(c.name,`<button class="secondary" onclick="window.print()">${t('print')}</button>`)}${table([t('date'),t('party'),t('signedAmt'),t('balance')],rows)}<h2>${t('balance')}: ${money(ledger(c))}</h2><button class="secondary no-print" id="backCustomers">← ${t('customers')}</button></section>`;$('#backCustomers').onclick=()=>{page='customers';render()}}
+let activeSupplierId='';
+function buildSupplierLedgerHtml(id){
+  let s=db.suppliers.find(x=>x.id===id);
+  if(!s)return `<p class="muted">${lang==='ur'?'وینڈر منتخب کریں':'Select a vendor to view ledger.'}</p>`;
+  let entries=[
+    ...db.supplierPurchases.filter(x=>x.supplierId===id).map(x=>{
+      let qtyPart=x.qty?(x.qty+' '+itemUnit(x.item)+' '):'';
+      let label=(lang==='ur'?'خریداری ':'Bought ')+qtyPart+itemName(x);
+      return {...x,kind:label,debit:0,credit:Number(x.amount||0)};
+    }),
+    ...db.supplierPayments.filter(x=>x.supplierId===id).map(x=>{
+      let label=fmtPaidFrom(x.receiver||'Online');
+      return {...x,kind:label,debit:Number(x.amount||0),credit:0};
+    })
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+  let bal=Number(s.opening||0);
+  let rows=`<tr><td>—</td><td>${t('opening')}</td><td>—</td><td>—</td><td>—</td><td>${fmtBalanceStatus(bal)}</td></tr>`+entries.map(x=>{bal+=x.credit-x.debit;return `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.kind)}</td><td>${x.credit?money(x.credit):'—'}</td><td>${x.debit?money(x.debit):'—'}</td><td>${esc(x.notes||'')}</td><td>${fmtSupplierBalance(bal)}</td></tr>`}).join('');
+  return `${ledgerHeader(s.name,`<button type="button" class="secondary" onclick="window.print()">${t('print')}</button>`)}
+    <p class="muted">${t('phone')}: ${esc(s.phone||'—')}</p>
+    ${table([t('date'),t('type'),t('purchase'),t('payment'),t('notes'),t('balanceCol')],rows)}`;
+}
+function suppliersPage(){
+  let totalDue=db.suppliers.reduce((a,s)=>a+supplierLedger(s),0);
+  let onlineBal=receiverTotals('Online').balance;
+  if(!activeSupplierId && db.suppliers.length)activeSupplierId=db.suppliers[0].id;
+  let supSelectOpts=`<option value="">${t('choose')}</option>`+db.suppliers.map(s=>`<option value="${s.id}"${s.id===activeSupplierId?' selected':''}>${esc(s.name)}</option>`).join('');
+  return `
+  <section class="card"><h2>${t('vendorHeading')}</h2><form id="supplierForm" class="row"><div class="field"><label>${t('supplierName')}</label><input name="name" required></div><div class="field"><label>${t('phone')}</label><input name="phone"></div><div class="field"><label>${t('notes')}</label><input name="notes"></div><div class="field"><label>${t('opening')}</label><input name="opening" type="number" step=".01" value="0"></div><button>${t('save')}</button></form></section>
+  <section class="card"><h2>${t('vendorPaymentRecord')}</h2><form id="supplierTxForm" class="row">
+    <div class="field"><label>${t('vendor')}</label><select name="supplierId" id="supTxSelect" required>${supSelectOpts}</select></div>
+    <div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div>
+    <div class="field"><label>${t('direction')}</label><select name="txType" id="supTxType" required>
+      <option value="payment">${t('supplierPayment')}</option>
+      <option value="purchase">${t('supplierPurchase')}</option>
+    </select></div>
+    <div class="field" id="supTxReceiverWrap"><label>${t('paidFrom')}</label><select name="receiver">${getReceivers().map(r=>`<option value="${r}"${r==='Online'?' selected':''}>${r} (${money(receiverTotals(r).balance)})</option>`).join('')}</select></div>
+    <div class="field" id="supTxItemWrap" style="display:none"><label>${t('item')}</label><select name="item" id="supTxItemSelect">${itemOpts(defaultItem())}<option value="__new__">${t('newItemOption')}</option></select></div>
+    <div class="field hidden" id="supTxNewUnitWrap"><label>${t('unit')}</label><input name="newItemUnit" value="bags" placeholder="${t('unitPlaceholder')}"></div>
+    <div class="field hidden" id="supTxNewNotesWrap"><label>${t('newItemNotesLabel')}</label><input name="newItemNotes" placeholder="${lang==='ur'?'تفصیل':'Details / specs'}"></div>
+    <div class="field" id="supTxQtyWrap" style="display:none"><label>${t('qty')}</label><input name="qty" type="number" step="1" min="0"></div>
+    <div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" min="0.01" required></div>
+    <div class="field"><label>${t('notes')}</label><input name="notes" placeholder="${lang==='ur'?'حوالہ نمبر / تفصیل':'Ref # / notes'}"></div>
+    <button>${t('add')}</button>
+  </form></section>
+  <section class="card"><h2>${t('productsCatalog')}</h2>
+    <form id="supplierAddProductForm" class="row">
+      <div class="field"><label>${t('itemName')}</label><input name="name" placeholder="${t('itemPlaceholder')}" required></div>
+      <div class="field"><label>${t('unit')}</label><input name="unit" value="bags" placeholder="${t('unitPlaceholder')}" required></div>
+      <div class="field"><label>${t('newItemSkuLabel')}</label><input name="sku" placeholder="e.g. PKC-50"></div>
+      <div class="field"><label>${t('newItemRateLabel')}</label><input name="defaultRate" type="number" step=".01" min="0" value="0"></div>
+      <div class="field"><label>${t('newItemNotesLabel')}</label><input name="notes" placeholder="${lang==='ur'?'برانڈ، گریڈ یا تفصیل':'Brand, grade, or specs'}"></div>
+      <button>${t('addProductBtn')}</button>
+    </form>
+    <div style="margin-top:12px">${table(
+      [t('itemName'),t('unit'),t('newItemSkuLabel'),t('newItemRateLabel'),t('onHand'),t('newItemNotesLabel'),t('delete')],
+      stockItemsCatalog().map(i=>`<tr>
+        <td><b>${esc(i.name)}</b></td>
+        <td>${esc(i.unit)}</td>
+        <td>${esc(i.sku||'—')}</td>
+        <td>${i.defaultRate?money(i.defaultRate):'—'}</td>
+        <td>${currentStockBags(i.name)} ${esc(i.unit)}</td>
+        <td>${esc(i.notes||'—')}</td>
+        <td>${i.saved?`<button type="button" class="danger" data-delprod="${esc(i.name)}">${t('delete')}</button>`:'—'}</td>
+      </tr>`).join('')
+    )}</div>
+  </section>
+  <section class="card" id="supplierLedgerCard"><h2>${t('supplierStatement')}</h2><div id="supplierLedgerBox">${buildSupplierLedgerHtml(activeSupplierId)}</div></section>
+  <section class="card"><h2>${t('supplierList')}</h2><input id="supplierSearch" placeholder="${t('search')}"><div id="supplierTable" style="margin-top:10px"></div></section>`;
+}
+function fillSupplierTable(q=''){
+  let ss=db.suppliers.filter(s=>(s.name+' '+s.phone+' '+(s.notes||'')).toLowerCase().includes(q.toLowerCase()));
+  $('#supplierTable').innerHTML=table([t('supplierName'),t('phone'),t('balanceCol'),t('ledger')],ss.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${fmtSupplierBalance(supplierLedger(s))}</td><td class="actions"><button class="secondary" data-supledger="${s.id}">${t('ledger')}</button><button class="danger" data-delsup="${s.id}">${t('delete')}</button></td></tr>`).join(''));
+  $('#supplierTable').querySelectorAll('[data-supledger]').forEach(b=>b.onclick=()=>showSupplierLedger(b.dataset.supledger));
+  $('#supplierTable').querySelectorAll('[data-delsup]').forEach(b=>b.onclick=()=>{
+    let sid=b.dataset.delsup;
+    let sup=db.suppliers.find(x=>x.id===sid);
+    if(!sup)return;
+    if(!confirm(t('confirmDeleteSupplier')))return;
+    let pCount=db.supplierPurchases.filter(x=>x.supplierId===sid).length;
+    let payCount=db.supplierPayments.filter(x=>x.supplierId===sid).length;
+    let bal=supplierLedger(sup);
+    if(Math.abs(bal)>0.005||pCount>0||payCount>0){
+      let warnMsg=t('delSupStep2').replace('{bal}',money(bal)).replace('{purchases}',pCount).replace('{pays}',payCount);
+      if(!confirm(warnMsg))return;
+    }
+    let typed=prompt(t('delSupTypeName').replace('{name}',sup.name));
+    if(typed===null)return;
+    if(typed.trim().toLowerCase()!==String(sup.name||'').trim().toLowerCase()){
+      alert(t('delSupMismatch'));
+      return;
+    }
+    db.suppliers=db.suppliers.filter(x=>x.id!==sid);
+    if(activeSupplierId===sid)activeSupplierId=db.suppliers[0]?.id||'';
+    save();
+    render();
+    alert(t('delSupDeleted'));
+  });
+}
+function showSupplierLedger(id){
+  let s=db.suppliers.find(x=>x.id===id);
+  if(!s){page='stockSuppliers';render();return;}
+  let entries=[
+    ...db.supplierPurchases.filter(x=>x.supplierId===id).map(x=>{
+      let qtyPart=x.qty?(x.qty+' '+itemUnit(x.item)+' '):'';
+      let label=(lang==='ur'?'خریداری ':'Bought ')+qtyPart+itemName(x);
+      return {...x,kind:label,debit:0,credit:Number(x.amount||0)};
+    }),
+    ...db.supplierPayments.filter(x=>x.supplierId===id).map(x=>{
+      let label=fmtPaidFrom(x.receiver||'Online');
+      return {...x,kind:label,debit:Number(x.amount||0),credit:0};
+    })
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+  let bal=Number(s.opening||0);
+  let rows=`<tr><td>—</td><td>${t('opening')}</td><td>—</td><td>—</td><td>—</td><td>${fmtBalanceStatus(bal)}</td></tr>`+entries.map(x=>{bal+=x.credit-x.debit;return `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.kind)}</td><td>${x.credit?money(x.credit):'—'}</td><td>${x.debit?money(x.debit):'—'}</td><td>${esc(x.notes||'')}</td><td>${fmtSupplierBalance(bal)}</td></tr>`}).join('');
+  $('#app').innerHTML=`<section class="card">${ledgerHeader(s.name,`<button class="secondary" onclick="window.print()">${t('print')}</button>`)}
+    <p class="muted">${t('phone')}: ${esc(s.phone||'—')}</p>
+    <form id="ledgerSupPayForm" class="row no-print" style="margin-bottom:14px">
+      <div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field"><label>${t('paidFrom')}</label><select name="receiver" required>${getReceivers().map(r=>`<option value="${r}"${r==='Online'?' selected':''}>${r} (${money(receiverTotals(r).balance)})</option>`).join('')}</select></div>
+      <div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" min="0.01" required></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes" placeholder="${lang==='ur'?'حوالہ نمبر / تفصیل':'Ref # / notes'}"></div>
+      <button>${t('supplierPayment')}</button>
+    </form>
+    ${table([t('date'),t('type'),t('purchase'),t('payment'),t('notes'),t('balanceCol')],rows)}
+    <h2>${fmtSupplierBalance(supplierLedger(s))}</h2>
+    <button class="secondary no-print" id="backSuppliers">← ${t('stockSuppliers')}</button>
+  </section>`;
+  $('#ledgerSupPayForm').onsubmit=e=>{
+    e.preventDefault();
+    let d=Object.fromEntries(new FormData(e.target));
+    db.supplierPayments.push({date:d.date,supplierId:s.id,receiver:d.receiver||'Online',amount:Number(d.amount),notes:d.notes||'',id:crypto.randomUUID(),createdAt:new Date().toISOString()});
+    save();showSupplierLedger(s.id);
+  };
+  $('#backSuppliers').onclick=()=>{page='stockSuppliers';render()};
+}
+function transactionForm(kind){let isStock=kind==='stock';let isPayment=kind==='payment';return `<section class="card"><h2>${kind==='sale'?t('addOrder'):kind==='payment'?t('addPaymentReceived'):t(kind)}</h2><form id="txForm" class="row">${itemDatalist()}<div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div>${!isStock?customerPicker('customerId',true,false):''}${kind==='sale'?`<div class="field"><label>${t('selectLoadedTruck')}</label><select name="truckLoadId" id="saleTruckLoadSelect" required>${loadedTruckOpts()}</select></div>`:''}${!isPayment?`<div class="field"><label>${t('item')}</label><select name="item" id="loadItemSelect" required>${itemOpts(defaultItem())}<option value="__new__">${t('newItemOption')}</option></select></div>
+      <div class="field hidden" id="loadNewItemNameWrap"><label>${t('newItemNameLabel')}</label><input name="newItemName" id="loadNewItemName" placeholder="${t('itemPlaceholder')}"></div>
+      <div class="field hidden" id="loadNewItemUnitWrap"><label>${t('newItemUnitLabel')}</label><input name="newItemUnit" id="loadNewItemUnit" value="bags" placeholder="${t('unitPlaceholder')}"></div>`:''}${isStock?`<div class="field"><label>${t('supplierOptional')}</label><select name="supplierId">${supplierOpts()}</select></div><div class="field"><label>${t('qty')}</label><input name="qty" type="number" step="1" min="1" required></div><div class="field"><label>${t('rate')}</label><input name="rate" type="number" step=".01" min="0" placeholder="0"></div><div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" readonly placeholder="Auto"></div>`:kind==='sale'?`<div class="field"><label>${t('qty')}</label><input name="qty" type="number" step="1" min="1" required></div><div class="field"><label>${t('rate')}</label><input name="rate" type="number" step=".01" min="0" required></div><div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" required></div><div class="field"><label>${t('receivedByOwner')}</label><select name="receiver">${['', ...saleReceiverOptions()].map(r=>`<option value="${esc(r)}">${esc(r||(lang==='ur'?'کوئی نہیں':'None'))}</option>`).join('')}</select></div><div class="field"><label>${t('received')}</label><input name="receivedAmount" type="number" step=".01" min="0" value="0"></div>`:`<div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" min="0.01" required></div>`}${isPayment?`<div class="field"><label>${t('receiver')}</label><select name="receiver" required>${getReceivers().map(r=>`<option value="${r}">${r}</option>`).join('')}</select></div>`:''}<div class="field"><label>${t('notes')}</label><input name="notes"></div><button>${t('add')}</button></form></section>`}
+function listTx(kind){return `<section class="card"><h2>${t('searchEntries')}</h2><div class="row"><div class="field"><label>${t('searchName')}</label><input id="entrySearch" placeholder="${t('searchName')}"></div><div class="field"><label>${t('date')}</label><input id="entryDateFilter" type="date"></div><div class="field"><label>${t('entryDate')}</label><input id="createdDateFilter" type="date"></div><button type="button" id="applyEntryFilters">${t('search')}</button><button type="button" class="secondary" id="clearEntryFilters">${t('clear')}</button></div><div id="entryTable" style="margin-top:12px"></div></section>`}
+function stockItemsCard(){
+  let items=stockItemsCatalog();
+  let chips=items.map(i=>`<span class="btn secondary" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:13px;cursor:default">${esc(i.name)} · ${currentStockBags(i.name)} ${esc(i.unit)}${i.saved?`<button type="button" class="danger" style="padding:2px 6px;font-size:12px;border-radius:6px" data-delitem="${esc(i.name)}" title="${t('delete')}">×</button>`:''}</span>`).join(' ');
+  return `<section class="card"><h2>${t('stockItems')}</h2><form id="addItemForm" class="row"><div class="field"><label>${t('itemName')}</label><input name="itemName" placeholder="${t('itemPlaceholder')}" required></div><div class="field"><label>${t('unit')}</label><input name="unit" value="bags" placeholder="${t('unitPlaceholder')}" required></div><button>${t('addItem')}</button></form><div class="actions" style="margin-top:10px">${chips}</div></section>`;
+}
+function stockSuppliersPage(){
+  let onhand=currentStockBags();
+  let ins=db.stock.filter(x=>x.direction==='in').reduce((a,x)=>a+Number(x.qty),0);
+  let outs=db.stock.filter(x=>x.direction==='out').reduce((a,x)=>a+Number(x.qty),0)+db.sales.reduce((a,x)=>a+Number(x.qty||0),0);
+  let totalSupDue=db.suppliers.reduce((a,s)=>a+supplierLedger(s),0);
+  let recBalances=getReceivers().map(r=>`${r}: ${money(receiverTotals(r).balance)}`).join(' · ');
+  return `<div class="grid">
+    ${metric(t('stockIn'),ins+' '+t('bags'))}
+    ${metric(t('stockOut'),outs+' '+t('bags'))}
+    ${metric(t('onHand'),onhand+' '+t('bags'))}
+    ${metric(t('totalSupplierDue'),money(totalSupDue))}
+  </div>
+  ${stockItemsCard()}
+  <section class="card"><h2>${t('stockLedgerReport')}</h2>
+    <div class="row no-print" style="margin-bottom:10px">
+      <div class="field"><label>${t('item')}</label><select id="stockLedgerItem"><option value="">${lang==='ur'?'تمام آئٹمز':'All items'}</option>${itemOpts()}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="stockLedgerFrom" type="date"></div>
+      <div class="field"><label>${t('to')}</label><input id="stockLedgerTo" type="date"></div>
+      <button type="button" class="secondary" id="stockLedgerClear">${t('clear')}</button>
+    </div>
+    <div id="stockLedgerTable"></div>
+  </section>
+  ${listTx('stock')}
+  <section class="card"><h2>${t('vendorHeading')}</h2><form id="supplierForm" class="row"><div class="field"><label>${t('supplierName')}</label><input name="name" required></div><div class="field"><label>${t('phone')}</label><input name="phone"></div><div class="field"><label>${t('notes')}</label><input name="notes"></div><div class="field"><label>${t('opening')}</label><input name="opening" type="number" step=".01" value="0"></div><button>${t('save')}</button></form></section>
+  <section class="card"><h2>${t('supplierPayment')}</h2><p class="muted">${recBalances}</p><form id="supplierPayForm" class="row"><div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>${t('vendor')}</label><select name="supplierId" required>${supplierOpts()}</select></div><div class="field"><label>${t('paidFrom')}</label><select name="receiver" required>${getReceivers().map(r=>`<option value="${r}"${r==='Online'?' selected':''}>${r} (${money(receiverTotals(r).balance)})</option>`).join('')}</select></div><div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" min="0.01" required></div><div class="field"><label>${t('notes')}</label><input name="notes" placeholder="${lang==='ur'?'آن لائن / بینک حوالہ نمبر':'Bank / online ref #'}"></div><button>${t('add')}</button></form></section>
+  <section class="card"><h2>${t('supplierList')}</h2><input id="supplierSearch" placeholder="${t('search')}"><div id="supplierTable" style="margin-top:10px"></div></section>
+  <section class="card"><h2>${t('supplierPurchase')}</h2><div id="supplierPurchasesTable"></div></section>
+  <section class="card"><h2>${t('supplierPayment')}</h2><div id="supplierPaymentsTable"></div></section>`;
+}
+let activeReceiverTab='outflow';
+let receiverShowAll=false;
+function receiverPage(){
+  let totals=getReceivers().map(r=>receiverTotals(r));
+  let outOpts=outflowTypes.map(x=>`<option value="${x}">${x==='Bank Deposit'?t('bankDeposit'):t('online')}</option>`).join('');
+  let recs=getReceivers();
+  let defaultTo=recs[1]||recs[0]||'Online';
+  let chips=recs.map(r=>`<span class="btn secondary" style="display:inline-flex;align-items:center;gap:7px;padding:6px 10px;font-size:13px;cursor:default">${esc(r)}<button type="button" class="secondary" style="padding:2px 6px;font-size:12px;border-radius:6px;border:1px solid #b8c9be" data-editrec="${esc(r)}" title="${lang==='ur'?'نام تبدیل کریں':'Edit / Change'}">✎</button><button type="button" class="danger" style="padding:2px 6px;font-size:12px;border-radius:6px" data-delrec="${esc(r)}" title="${t('delete')}">×</button></span>`).join(' ');
+  let tabs=[
+    ['outflow',lang==='ur'?'رقم کی ادائیگی':'Money out'],
+    ['transfer',lang==='ur'?'رقم کی منتقلی':'Money transfer'],
+    ['accounts',lang==='ur'?'وصول کنندہ شامل کریں':'Add receiver']
+  ];
+  let subNav=`<nav class="no-print" id="receiverSubNav" style="margin-bottom:12px">${tabs.map(([k,lbl])=>`<button type="button" class="${activeReceiverTab===k?'active':''}" data-rectab="${k}">${lbl}</button>`).join('')}</nav>`;
+  let actionBody='';
+  if(activeReceiverTab==='outflow'){
+    actionBody=`<form id="outflowForm" class="row">
+      <div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field"><label>${t('paidFrom')}</label><select name="receiver" required>${recs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('purpose')}</label><select name="purpose">${outOpts}</select></div>
+      <div class="field"><label>${lang==='ur'?'یا مقصد خود لکھیں':'Custom purpose (optional)'}</label><input name="purposeCustom" placeholder="${lang==='ur'?'ادائیگی کی تفصیل لکھیں':'Write payment purpose'}"></div>
+      <div class="field"><label>${t('amount')}</label><input name="amount" type="number" min="0.01" step=".01" required></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes"></div>
+      <button>${t('add')}</button>
+    </form>`;
+  }else if(activeReceiverTab==='transfer'){
+    actionBody=`<form id="transferForm" class="row">
+      <div class="field"><label>${t('date')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field"><label>${lang==='ur'?'کس سے رقم دی؟':'From account'}</label><select name="from" id="trFromSel" required>${recs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>${lang==='ur'?'کس کو رقم دی؟':'To account'}</label><select name="to" id="trToSel" required>${recs.map(r=>`<option${r===defaultTo?' selected':''}>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('amount')}</label><input name="amount" type="number" min="0.01" step=".01" required></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes"></div>
+      <button>${t('add')}</button>
+    </form>`;
+  }else{
+    actionBody=`<form id="addReceiverForm" class="row">
+      <div class="field"><label>${lang==='ur'?'نیا وصول کنندہ اکاؤنٹ شامل کریں':'Add receiver account'}</label><input name="name" placeholder="${lang==='ur'?'مثلاً بلال بھائی یا جاز کیش':'e.g. Bilal Bhai or JazzCash'}" required></div>
+      <button>${t('add')}</button>
+    </form>
+    <div class="actions" style="margin-top:10px">${chips}</div>`;
+  }
+  return `<div class="grid" id="receiverMetrics">${totals.map(x=>metric(esc(x.name),money(x.balance))).join('')}</div>
+  <section class="card no-print">${subNav}${actionBody}</section>
+  <section class="card">
+    <div class="row" style="margin-bottom:10px">
+      <div class="field"><label>${lang==='ur'?'وصول کنندہ منتخب کریں':'Account'}</label><select id="receiverAccountFilter"><option value="all">${lang==='ur'?'تمام اکاؤنٹس':'All receivers'}</option>${recs.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label>${lang==='ur'?'قسم':'Type'}</label><select id="receiverTypeFilter">
+        <option value="all">${lang==='ur'?'سب':'All'}</option>
+        <option value="in">${lang==='ur'?'آمد':'In'}</option>
+        <option value="out">${lang==='ur'?'اخراج':'Out'}</option>
+        <option value="transfer">${lang==='ur'?'منتقلی':'Transfers'}</option>
+      </select></div>
+      <div class="field"><label>${lang==='ur'?'تاریخ منتخب کریں':'Date'}</label><input type="date" id="receiverDateFilter"></div>
+      <button type="button" class="secondary" id="receiverDateClear">${lang==='ur'?'تمام تاریخیں':'Clear'}</button>
+    </div>
+    <div id="receiverLedgerTable" style="margin-bottom:12px"></div>
+    <div id="receiverActivityTable"></div>
+    <div class="no-print" style="margin-top:10px"><button type="button" class="secondary" id="receiverToggleAll"></button></div>
+  </section>`;
+}
+function drawReceiverLedger(){
+  let date=$('#receiverDateFilter')?.value||'';
+  let selected=$('#receiverAccountFilter')?.value||'all';
+  let kind=$('#receiverTypeFilter')?.value||'all';
+  let byDate=a=>a.filter(x=>!date||x.date===date);
+  let payments=byDate(db.payments).filter(x=>selected==='all'||receiverName(x.receiver)===selected);
+  let transfers=byDate(receiverTransfers()).filter(x=>selected==='all'||x.from===selected||x.to===selected);
+  let supPays=byDate(db.supplierPayments).filter(x=>selected==='all'||receiverName(x.receiver||'Online')===selected);
+  let outflows=byDate(db.receiverOutflows).filter(x=>selected==='all'||x.receiver===selected);
+  let karayaTrips=byDate(db.truckKaraya||[]).filter(x=>Number(x.fromReceiver||0)>0&&(selected==='all'||receiverName(x.receiver)===selected));
+  let accountNames=selected==='all'?getReceivers():[selected];
+  let totals=accountNames.map(r=>{
+    let ins=sum(payments.filter(x=>receiverName(x.receiver)===r))+sum(transfers.filter(x=>x.to===r)),
+    kOut=karayaTrips.filter(x=>receiverName(x.receiver)===r).reduce((a,x)=>a+Number(x.fromReceiver||0),0),
+    outs=sum(outflows.filter(x=>x.receiver===r))+sum(transfers.filter(x=>x.from===r))+sum(supPays.filter(x=>receiverName(x.receiver||'Online')===r))+kOut;
+    return {name:r,ins,outs,balance:ins-outs};
+  });
+  $('#receiverLedgerTable').innerHTML=table([t('receiver'),t('receivedTotal'),t('paidTotal'),t('available')],totals.map(x=>`<tr><td>${esc(x.name)}</td><td>${money(x.ins)}</td><td>${money(x.outs)}</td><td><b>${money(x.balance)}</b></td></tr>`).join(''));
+  let stamp=x=>x.createdAt||(x.date+'T00:00:00');
+  let feed=[
+    ...payments.map(x=>({date:x.date,stamp:stamp(x),cat:'in',acct:receiverName(x.receiver),label:t('payment')+' · '+customerName(x.customerId),amt:Number(x.amount||0),signed:signedMoney(Number(x.amount||0)),del:''})),
+    ...supPays.map(x=>({date:x.date,stamp:stamp(x),cat:'out',acct:receiverName(x.receiver||'Online'),label:t('supplierPayment')+' · '+supplierName(x.supplierId)+(x.notes?' · '+x.notes:''),amt:Number(x.amount||0),signed:signedMoney(-Number(x.amount||0)),del:''})),
+    ...transfers.map(x=>({date:x.date,stamp:stamp(x),cat:'transfer',acct:x.from+' → '+x.to,label:(lang==='ur'?'منتقلی':'Transfer')+(x.notes?' · '+x.notes:''),amt:Number(x.amount||0),signed:money(x.amount),del:`<button class="danger" data-transferdel="${x.id}">${t('delete')}</button>`})),
+    ...karayaTrips.map(x=>({date:x.date,stamp:stamp(x),cat:'out',acct:receiverName(x.receiver),label:t('truckKaraya')+' · '+truckAccountName(x.accountId)+(x.vehicle?' ('+x.vehicle+')':''),amt:Number(x.fromReceiver||0),signed:signedMoney(-Number(x.fromReceiver||0)),del:''})),
+    ...outflows.map(x=>({date:x.date,stamp:stamp(x),cat:'out',acct:x.receiver,label:(x.purpose||t('outgoing'))+(x.notes?' · '+x.notes:''),amt:Number(x.amount||0),signed:signedMoney(-Number(x.amount||0)),del:`<button class="danger" data-outdel="${x.id}">${t('delete')}</button>`}))
+  ].filter(e=>kind==='all'||e.cat===kind).sort((a,b)=>String(b.stamp).localeCompare(String(a.stamp)));
+  let limit=receiverShowAll?feed.length:20;
+  let visible=feed.slice(0,limit);
+  $('#receiverActivityTable').innerHTML=table(
+    [t('date'),t('receiver'),t('description'),t('amount'),t('delete')],
+    visible.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.acct)}</td><td>${esc(e.label)}</td><td>${e.signed}</td><td>${e.del||'—'}</td></tr>`).join('')
+  );
+  let tgl=$('#receiverToggleAll');
+  if(tgl){
+    if(feed.length<=20){tgl.classList.add('hidden');}
+    else{
+      tgl.classList.remove('hidden');
+      tgl.textContent=receiverShowAll?(lang==='ur'?'کم دکھائیں':'Show latest 20'):(lang==='ur'?'سب دکھائیں':'Show all ('+feed.length+')');
+    }
+  }
+  $('#receiverActivityTable').querySelectorAll('[data-transferdel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.receiverTransfers=db.receiverTransfers.filter(x=>x.id!==b.dataset.transferdel);save();render()}});
+  $('#receiverActivityTable').querySelectorAll('[data-outdel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.receiverOutflows=db.receiverOutflows.filter(x=>x.id!==b.dataset.outdel);save();render()}});
+}
+let activeReportTab='customer';
+function reports(){
+  let tabs=[
+    ['customer',t('reportCustomerLedger')],
+    ['receiver',t('reportReceiverLedger')],
+    ['vendor',t('reportSupplierLedger')],
+    ['dateEntries',t('reportDateEntries')],
+    ['receiving',t('reportReceivingEntries')],
+    ['sales',t('reportSalesEntries')],
+    ['truckKaraya',t('reportTruckKarayaLedger')]
+  ];
+  let menuHtml=`<nav class="no-print" id="reportSubNav" style="margin-bottom:12px">${tabs.map(([k,lbl])=>`<button type="button" class="${activeReportTab===k?'active':''}" data-rtab="${k}">${lbl}</button>`).join('')}</nav>`;
+  let filtersHtml='';
+  if(activeReportTab==='customer'){
+    filtersHtml=`<div class="field"><label>${t('customer')}</label><select id="reportCustomer"><option value="all">${t('all')}</option>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }else if(activeReportTab==='receiver'){
+    filtersHtml=`<div class="field"><label>${t('receiver')}</label><select id="reportReceiver"><option value="all">${t('allReceivers')}</option>${getReceivers().map(r=>`<option value="${r}">${r}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('specificDate')}</label><input id="reportReceiverDate" type="date" value=""></div>`;
+  }else if(activeReportTab==='vendor'){
+    filtersHtml=`<div class="field"><label>${t('vendor')}</label><select id="reportSupplier"><option value="all">${lang==='ur'?'تمام وینڈرز':'All vendor'}</option>${db.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }else if(activeReportTab==='dateEntries'){
+    filtersHtml=`<div class="field"><label>${t('specificDate')}</label><input id="reportEntryDate" type="date" value="${today()}"></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }else if(activeReportTab==='receiving'){
+    filtersHtml=`<div class="field"><label>${t('receiver')}</label><select id="reportReceiver"><option value="all">${t('allReceivers')}</option>${getReceivers().map(r=>`<option value="${r}">${r}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }else if(activeReportTab==='sales'){
+    filtersHtml=`<div class="field"><label>${t('customer')}</label><select id="reportCustomer"><option value="all">${t('all')}</option>${db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('item')}</label><select id="reportItem"><option value="">${lang==='ur'?'تمام آئٹمز':'All items'}</option>${itemOpts()}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }else if(activeReportTab==='truckKaraya'){
+    normalizeTruckAccounts();
+    filtersHtml=`<div class="field"><label>${t('truckAccount')}</label><select id="reportTruckAccount"><option value="all">${lang==='ur'?'تمام ٹرک اکاؤنٹس':'All truck accounts'}</option>${db.truckAccounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>${t('from')}</label><input id="from" type="date" value=""></div>
+      <div class="field"><label>${t('to')}</label><input id="to" type="date" value=""></div>`;
+  }
+  return `<section class="card"><h2>${t('reports')}</h2>${menuHtml}
+    <div class="row no-print">${filtersHtml}
+      <button type="button" id="runReport">${t('run')}</button>
+      <button type="button" class="secondary" id="clearReportFilters">${t('clear')}</button>
+      <button type="button" class="secondary" id="csvBtn">${t('export')}</button>
+      <button type="button" class="secondary" onclick="window.print()">${t('print')}</button>
+    </div>
+    <div id="reportOut" style="margin-top:14px"></div>
+  </section>`;
+}
+function buildCustomerLedgerRows(customerId, fromDate, toDate){
+  let targetCustomers=customerId==='all'?db.customers:db.customers.filter(c=>c.id===customerId);
+  let rows=[];
+  let inRange=d=>(!fromDate||d>=fromDate)&&(!toDate||d<=toDate);
+  let isPrior=d=>fromDate&&d<fromDate;
+  for(let c of targetCustomers){
+    let priorSales=sum(db.sales.filter(x=>x.customerId===c.id&&isPrior(x.date)));
+    let priorPays=sum(db.payments.filter(x=>x.customerId===c.id&&isPrior(x.date)));
+    let bal=Number(c.opening||0)+priorSales-priorPays;
+    rows.push(`<tr><td>—</td><td><b>${esc(c.name)}</b></td><td>${t('opening')}</td><td>—</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+    let entries=[
+      ...db.sales.filter(x=>x.customerId===c.id&&inRange(x.date)).map(x=>({date:x.date,detail:itemName(x)+(x.qty?' ('+x.qty+' '+itemUnit(x.item)+')':''),notes:x.notes||'',delta:Number(x.amount||0)})),
+      ...db.payments.filter(x=>x.customerId===c.id&&inRange(x.date)).map(x=>({date:x.date,detail:receiverName(x.receiver),notes:x.notes||'',delta:-Number(x.amount||0)}))
+    ].sort((a,b)=>a.date.localeCompare(b.date));
+    for(let e of entries){
+      bal+=e.delta;
+      rows.push(`<tr><td>${fmtDate(e.date)}</td><td>${esc(c.name)}</td><td>${esc(e.detail)}${e.notes?' · '+esc(e.notes):''}</td><td>${signedMoney(e.delta)}</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+    }
+  }
+  return rows.join('');
+}
+function buildStockLedgerRows(fromDate, toDate, itemFilter=''){
+  let matchItem=x=>!itemFilter||itemName(x).toLowerCase()===itemFilter.toLowerCase();
+  let inRange=d=>(!fromDate||d>=fromDate)&&(!toDate||d<=toDate);
+  let isPrior=d=>fromDate&&d<fromDate;
+  let priorStock=db.stock.filter(x=>matchItem(x)&&isPrior(x.date)).reduce((a,x)=>a+Number(x.qty||0),0);
+  let priorSalesBags=db.sales.filter(x=>matchItem(x)&&isPrior(x.date)).reduce((a,x)=>a+Number(x.qty||0),0);
+  let bal=priorStock-priorSalesBags;
+  let rows=[`<tr><td>—</td><td>${t('opening')}</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>${bal} ${t('bags')}</b></td></tr>`];
+  let events=[
+    ...db.stock.filter(x=>matchItem(x)&&inRange(x.date)).map(x=>{
+      let q=Number(x.qty||0);
+      let buy=q>=0?q:0;
+      let sale=q<0?Math.abs(q):0;
+      let srcParty=x.supplierId?supplierName(x.supplierId):(x.notes||t('purchase'));
+      return {date:x.date,item:itemName(x),kind:q>=0?t('purchase'):t('adjust'),party:srcParty+(x.supplierId&&x.notes?' · '+x.notes:''),buy,sale};
+    }),
+    ...db.sales.filter(x=>matchItem(x)&&inRange(x.date)).map(x=>{
+      let sale=Number(x.qty||0);
+      return {date:x.date,item:itemName(x),kind:t('sale'),party:customerName(x.customerId)+(x.notes?' · '+x.notes:''),buy:0,sale};
+    })
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+  for(let ev of events){
+    bal+=ev.buy-ev.sale;
+    rows.push(`<tr><td>${fmtDate(ev.date)}</td><td>${esc(ev.item)}</td><td>${esc(ev.kind)}</td><td>${esc(ev.party)}</td><td class="amt-pos">${ev.buy?ev.buy+' '+t('bags'):'—'}</td><td class="amt-neg">${ev.sale?ev.sale+' '+t('bags'):'—'}</td><td><span class="amt-bal">${bal} ${t('bags')}</span></td></tr>`);
+  }
+  return rows.join('');
+}
+function buildReceiverDateLedger(selectedReceiver, specificDate){
+  let transfers=receiverTransfers();
+  let byDate=a=>a.filter(x=>!specificDate||x.date===specificDate);
+  let payments=byDate(db.payments).filter(x=>selectedReceiver==='all'||receiverName(x.receiver)===selectedReceiver);
+  let trs=byDate(transfers).filter(x=>selectedReceiver==='all'||x.from===selectedReceiver||x.to===selectedReceiver);
+  let supPays=byDate(db.supplierPayments).filter(x=>selectedReceiver==='all'||receiverName(x.receiver||'Online')===selectedReceiver);
+  let outflows=byDate(db.receiverOutflows).filter(x=>selectedReceiver==='all'||x.receiver===selectedReceiver);
+  let karayaTrips=byDate(db.truckKaraya||[]).filter(x=>Number(x.fromReceiver||0)>0&&(selectedReceiver==='all'||receiverName(x.receiver)===selectedReceiver));
+  let names=selectedReceiver==='all'?getReceivers():[selectedReceiver];
+  let summaryRows=names.map(r=>{
+    let ins=sum(payments.filter(x=>receiverName(x.receiver)===r))+sum(trs.filter(x=>x.to===r)),
+    kOut=karayaTrips.filter(x=>receiverName(x.receiver)===r).reduce((a,x)=>a+Number(x.fromReceiver||0),0),
+    outs=sum(outflows.filter(x=>x.receiver===r))+sum(trs.filter(x=>x.from===r))+sum(supPays.filter(x=>receiverName(x.receiver||'Online')===r))+kOut;
+    return `<tr><td>${esc(r)}</td><td>${specificDate?fmtDate(specificDate):t('allDates')}</td><td>${money(ins)}</td><td>${money(outs)}</td><td><b>${money(ins-outs)}</b></td></tr>`;
+  }).join('');
+  let detailEntries=[
+    ...payments.map(x=>({date:x.date,receiver:receiverName(x.receiver),detail:customerName(x.customerId)+(x.notes?' · '+x.notes:''),delta:Number(x.amount||0)})),
+    ...trs.flatMap(x=>{
+      let list=[];
+      if(selectedReceiver==='all'||x.to===selectedReceiver)list.push({date:x.date,receiver:x.to,detail:(lang==='ur'?'منتقلی از ':'Transfer from ')+x.from+(x.notes?' · '+x.notes:''),delta:Number(x.amount||0)});
+      if(selectedReceiver==='all'||x.from===selectedReceiver)list.push({date:x.date,receiver:x.from,detail:(lang==='ur'?'منتقلی کو ':'Transfer to ')+x.to+(x.notes?' · '+x.notes:''),delta:-Number(x.amount||0)});
+      return list;
+    }),
+    ...supPays.map(x=>({date:x.date,receiver:receiverName(x.receiver||'Online'),detail:supplierName(x.supplierId)+(x.notes?' · '+x.notes:''),delta:-Number(x.amount||0)})),
+    ...karayaTrips.map(x=>({date:x.date,receiver:receiverName(x.receiver),detail:t('truckKaraya')+' · '+truckAccountName(x.accountId)+(x.vehicle?' ('+x.vehicle+')':'')+(x.notes?' · '+x.notes:''),delta:-Number(x.fromReceiver||0)})),
+    ...outflows.map(x=>({date:x.date,receiver:x.receiver,detail:(x.purpose||t('outgoing'))+(x.notes?' · '+x.notes:''),delta:-Number(x.amount||0)}))
+  ].sort((a,b)=>a.date.localeCompare(b.date));
+  let bal=0;
+  let detailRows=detailEntries.map(e=>{
+    bal+=e.delta;
+    return `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.detail)}</td><td>${signedMoney(e.delta)}</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`;
+  }).join('');
+  return {summaryRows,detailRows};
+}
+function buildSupplierLedgerRows(supplierId, fromDate, toDate){
+  let targets=supplierId==='all'?db.suppliers:db.suppliers.filter(s=>s.id===supplierId);
+  let inRange=d=>(!fromDate||d>=fromDate)&&(!toDate||d<=toDate);
+  let isPrior=d=>fromDate&&d<fromDate;
+  let isSingle=supplierId!=='all'&&targets.length===1;
+  let rows=[];
+  for(let s of targets){
+    let priorP=sum(db.supplierPurchases.filter(x=>x.supplierId===s.id&&isPrior(x.date)));
+    let priorPay=sum(db.supplierPayments.filter(x=>x.supplierId===s.id&&isPrior(x.date)));
+    let bal=Number(s.opening||0)+priorP-priorPay;
+    if(!isSingle){
+      rows.push(`<tr><td>—</td><td><b>${esc(s.name)}</b></td><td>${t('opening')}</td><td>—</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+    }else{
+      rows.push(`<tr><td>—</td><td>${t('opening')}</td><td>—</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+    }
+    let entries=[
+      ...db.supplierPurchases.filter(x=>x.supplierId===s.id&&inRange(x.date)).map(x=>{
+        let qtyPart=x.qty?(x.qty+' '+itemUnit(x.item)+' '):'';
+        let label=(lang==='ur'?'خریداری ':'Bought ')+qtyPart+itemName(x);
+        return {date:x.date,detail:label+(x.notes?' · '+x.notes:''),delta:Number(x.amount||0)};
+      }),
+      ...db.supplierPayments.filter(x=>x.supplierId===s.id&&inRange(x.date)).map(x=>{
+        let label=fmtPaidFrom(x.receiver||'Online');
+        return {date:x.date,detail:label+(x.notes?' · '+x.notes:''),delta:-Number(x.amount||0)};
+      })
+    ].sort((a,b)=>a.date.localeCompare(b.date));
+    for(let e of entries){
+      bal+=e.delta;
+      if(!isSingle){
+        rows.push(`<tr><td>${fmtDate(e.date)}</td><td>${esc(s.name)}</td><td>${esc(e.detail)}</td><td>${signedMoney(e.delta)}</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+      }else{
+        rows.push(`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.detail)}</td><td>${signedMoney(e.delta)}</td><td>${fmtBalanceStatus(bal)}</td></tr>`);
+      }
+    }
+  }
+  return rows.join('');
+}
+function report(){
+  let f=$('#from')?.value||'';
+  let to=$('#to')?.value||'';
+  let inRange=d=>(!f||d>=f)&&(!to||d<=to);
+  let html='';
+  if(activeReportTab==='customer'){
+    let custId=$('#reportCustomer')?.value||'all';
+    let singleCust=custId!=='all'?db.customers.find(x=>x.id===custId)?.name||'':'';
+    html+=ledgerHeader(singleCust||t('reportCustomerLedger'));
+    html+=table([t('date'),t('customer'),t('party'),t('signedAmt'),t('balance')],buildCustomerLedgerRows(custId,f,to));
+  }else if(activeReportTab==='receiver'){
+    let recSel=$('#reportReceiver')?.value||'all';
+    let recDate=$('#reportReceiverDate')?.value||'';
+    let recData=buildReceiverDateLedger(recSel,recDate);
+    let recTitle=recSel!=='all'?recSel:(t('reportReceiverLedger')+' · '+(recDate?fmtDate(recDate):t('allDates')));
+    html+=ledgerHeader(recTitle);
+    if(recSel==='all')html+=table([t('receiver'),t('date'),t('inflow'),t('outflowCol'),t('netBalance')],recData.summaryRows);
+    html+=`<div style="margin-top:12px">${table([t('date'),t('party'),t('signedAmt'),t('balance')],recData.detailRows)}</div>`;
+  }else if(activeReportTab==='vendor'){
+    let supId=$('#reportSupplier')?.value||'all';
+    let singleSup=supId!=='all'?db.suppliers.find(x=>x.id===supId)?.name||'':'';
+    let isSingle=supId!=='all'&&Boolean(singleSup);
+    html+=ledgerHeader(singleSup||t('reportSupplierLedger'));
+    let hdrs=isSingle?[t('date'),t('party'),t('signedAmt'),t('supplierDue')]:[t('date'),t('vendor'),t('party'),t('signedAmt'),t('supplierDue')];
+    html+=table(hdrs,buildSupplierLedgerRows(supId,f,to));
+  }else if(activeReportTab==='dateEntries'){
+    let specDate=$('#reportEntryDate')?.value||'';
+    let matchDate=d=>specDate?d===specDate:inRange(d);
+    let entries=[
+      ...db.sales.filter(x=>matchDate(x.date)).map(x=>({date:x.date,type:t('sale'),party:customerName(x.customerId),item:itemName(x),qty:x.qty+' '+itemUnit(x.item),amount:money(x.amount),notes:x.notes||''})),
+      ...db.payments.filter(x=>matchDate(x.date)).map(x=>({date:x.date,type:t('payment'),party:customerName(x.customerId),item:'—',qty:'—',amount:money(x.amount),notes:receiverName(x.receiver)+(x.notes?' · '+x.notes:'')})),
+      ...db.stock.filter(x=>matchDate(x.date)).map(x=>({date:x.date,type:t('purchase'),party:x.supplierId?supplierName(x.supplierId):t('purchase'),item:itemName(x),qty:x.qty+' '+itemUnit(x.item),amount:x.amount?money(x.amount):'—',notes:x.notes||''})),
+      ...db.supplierPayments.filter(x=>matchDate(x.date)).map(x=>({date:x.date,type:t('supplierPayment'),party:supplierName(x.supplierId),item:'—',qty:'—',amount:money(x.amount),notes:receiverName(x.receiver||'Online')+(x.notes?' · '+x.notes:'')})),
+      ...db.receiverOutflows.filter(x=>matchDate(x.date)).map(x=>({date:x.date,type:t('outgoing'),party:x.receiver,item:'—',qty:'—',amount:money(x.amount),notes:x.purpose+(x.notes?' · '+x.notes:'')}))
+    ].sort((a,b)=>a.date.localeCompare(b.date));
+    html+=ledgerHeader(t('reportDateEntries')+' · '+(specDate?fmtDate(specDate):t('allDates')));
+    html+=table([t('date'),t('type'),t('party'),t('item'),t('qty'),t('amount'),t('notes')],entries.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.type)}</td><td>${esc(e.party)}</td><td>${esc(e.item)}</td><td>${esc(e.qty)}</td><td>${e.amount}</td><td>${esc(e.notes)}</td></tr>`).join(''));
+  }else if(activeReportTab==='receiving'){
+    let recSel=$('#reportReceiver')?.value||'all';
+    let rows=db.payments.filter(x=>inRange(x.date)&&(recSel==='all'||receiverName(x.receiver)===recSel)).sort((a,b)=>a.date.localeCompare(b.date));
+    let total=sum(rows);
+    html+=ledgerHeader(t('reportReceivingEntries')+' · '+money(total));
+    html+=table([t('date'),t('customer'),t('receiver'),t('type'),t('amount'),t('notes')],rows.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(customerName(x.customerId))}</td><td>${esc(receiverName(x.receiver))}</td><td>${esc(x.method||'')}</td><td><span class="amt-pos">${money(x.amount)}</span></td><td>${esc(x.notes||'')}</td></tr>`).join(''));
+  }else if(activeReportTab==='sales'){
+    let custId=$('#reportCustomer')?.value||'all';
+    let itFilter=$('#reportItem')?.value||'';
+    let rows=db.sales.filter(x=>inRange(x.date)&&(custId==='all'||x.customerId===custId)&&(!itFilter||itemName(x).toLowerCase()===itFilter.toLowerCase())).sort((a,b)=>a.date.localeCompare(b.date));
+    let total=sum(rows);
+    let totalBags=rows.reduce((a,x)=>a+Number(x.qty||0),0);
+    html+=ledgerHeader(t('reportSalesEntries')+' · '+totalBags+' '+t('bags')+' · '+money(total));
+    html+=table([t('date'),t('customer'),t('item'),t('qty'),t('rate'),t('amount'),t('notes')],rows.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(customerName(x.customerId))}</td><td>${esc(itemName(x))}</td><td>${x.qty}</td><td>${money(x.rate)}</td><td><span class="amt-bal">${money(x.amount)}</span></td><td>${esc(x.notes||'')}</td></tr>`).join(''));
+  }else if(activeReportTab==='truckKaraya'){
+    normalizeTruckAccounts();
+    let accId=$('#reportTruckAccount')?.value||'all';
+    let isSingle=accId!=='all';
+    let targets=isSingle?db.truckAccounts.filter(a=>a.id===accId):db.truckAccounts;
+    let title=isSingle?(targets[0]?.name||t('reportTruckKarayaLedger')):t('reportTruckKarayaLedger');
+    let rows=[];
+    let grandBal=0;
+    for(let acc of targets){
+      let priorTrips=(db.truckKaraya||[]).filter(x=>x.accountId===acc.id&&f&&x.date<f);
+      let priorTripSum=priorTrips.reduce((a,x)=>a+Number(x.karaya||0),0);
+      let priorRcvdSum=priorTrips.reduce((a,x)=>a+Number(x.fromCustomer||0)+Number(x.fromReceiver||0),0);
+      let bal=Number(acc.opening||0)+priorTripSum-priorRcvdSum;
+      if(!isSingle){
+        rows.push(`<tr><td colspan="5" style="background:#f1f6f3"><b>${esc(acc.name)}</b>${acc.trucks.length?' <span class="muted">('+esc(acc.trucks.join(', '))+')</span>':''}</td></tr>`);
+      }
+      rows.push(`<tr><td>—</td><td>—</td><td>${t('opening')}</td><td>—</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`);
+      let trips=(db.truckKaraya||[]).filter(x=>x.accountId===acc.id&&inRange(x.date)).sort((a,b)=>a.date.localeCompare(b.date));
+      for(let x of trips){
+        let tripAmt=Number(x.karaya||0);
+        let fromCust=Number(x.fromCustomer||0);
+        let fromRec=Number(x.fromReceiver||0);
+        let noteBase=x.notes||'—';
+        if(tripAmt>0){
+          bal+=tripAmt;
+          rows.push(`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.vehicle||'—')}</td><td>${t('tripKaraya')} · ${esc(noteBase)}</td><td class="amt-neg">+${money(tripAmt)}</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`);
+        }
+        if(fromCust>0){
+          bal-=fromCust;
+          let custLabel=x.customerId?customerName(x.customerId):t('customer');
+          rows.push(`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.vehicle||'—')}</td><td>${t('receivedFromCustomer')}: ${esc(custLabel)}</td><td class="amt-pos">-${money(fromCust)}</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`);
+        }
+        if(fromRec>0){
+          bal-=fromRec;
+          let recLabel=x.receiver||t('receiverCol');
+          rows.push(`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.vehicle||'—')}</td><td>${t('receivedFromReceiver')}: ${esc(recLabel)}</td><td class="amt-pos">-${money(fromRec)}</td><td><span class="amt-bal">${money(bal)}</span></td></tr>`);
+        }
+      }
+      grandBal+=bal;
+    }
+    html+=ledgerHeader(title+' · '+t('karayaBalance')+': '+money(grandBal));
+    html+=table([t('date'),t('truckNo'),t('description'),t('signedAmt'),t('karayaBalance')],rows.join(''));
+  }
+  $('#reportOut').innerHTML=html;
+}
+function csv(){
+  let rows=[['Date','Type','Customer/Vendor','Quantity','Rate','Amount','Method/Account','Notes']];
+  for(let x of db.sales)rows.push([x.date,'Sale',customerName(x.customerId),x.qty,x.rate,x.amount,'',x.notes]);
+  for(let x of db.payments)rows.push([x.date,'Payment',customerName(x.customerId)+' / '+receiverName(x.receiver),'','',x.amount,x.method,x.notes]);
+  for(let x of db.supplierPurchases)rows.push([x.date,'Vendor Purchase',supplierName(x.supplierId),x.qty,x.rate,x.amount,'',x.notes]);
+  for(let x of db.supplierPayments)rows.push([x.date,'Vendor Payment',supplierName(x.supplierId),'','',x.amount,receiverName(x.receiver||'Online'),x.notes]);
+  let blob=new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+  download(blob,'abid-naseer-report.csv');
+}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+let activeTruckAccountId='';
+function normalizeTruckAccounts(){
+  db.truckAccounts=(db.truckAccounts||[]).map(a=>({
+    id:a.id||crypto.randomUUID(),
+    name:String(a.name||'').trim(),
+    trucks:Array.isArray(a.trucks)?a.trucks:String(a.trucks||'').split(',').map(s=>s.trim()).filter(Boolean),
+    opening:Number(a.opening||0)
+  })).filter(a=>a.name);
+}
+function truckAccountName(id){
+  normalizeTruckAccounts();
+  return db.truckAccounts.find(a=>a.id===id)?.name||'—';
+}
+function truckAccountStats(acc){
+  let trips=(db.truckKaraya||[]).filter(x=>x.accountId===acc.id);
+  let tripTotal=trips.reduce((a,x)=>a+Number(x.karaya||0),0);
+  let custTotal=trips.reduce((a,x)=>a+Number(x.fromCustomer||0),0);
+  let recTotal=trips.reduce((a,x)=>a+Number(x.fromReceiver||0),0);
+  let received=custTotal+recTotal;
+  let remaining=Number(acc.opening||0)+tripTotal-received;
+  return {tripsCount:trips.length,tripTotal,custTotal,recTotal,received,remaining};
+}
+function karayaBalance(x){
+  return Number(x.karaya||0)-(Number(x.fromCustomer||0)+Number(x.fromReceiver||0));
+}
+function truckAccountLedgerView(accId){
+  normalizeTruckAccounts();
+  let acc=db.truckAccounts.find(a=>a.id===accId);
+  if(!acc){activeTruckAccountId='';return truckKarayaPage();}
+  let st=truckAccountStats(acc);
+  let trips=(db.truckKaraya||[]).filter(x=>x.accountId===acc.id).slice().reverse();
+  let truckOpts=`<option value="">${lang==='ur'?'کوئی نہیں':'Any / Unspecified'}</option>`+acc.trucks.map(tr=>`<option value="${esc(tr)}">${esc(tr)}</option>`).join('');
+  let recOpts=`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`+getReceivers().map(r=>`<option value="${r}">${r}</option>`).join('');
+  let custOpts=`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`+db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  let rows=trips.map(x=>{
+    let rcvd=Number(x.fromCustomer||0)+Number(x.fromReceiver||0);
+    let bal=karayaBalance(x);
+    let srcLabels=[];
+    if(Number(x.fromCustomer||0)>0)srcLabels.push((x.customerId?customerName(x.customerId):t('customer'))+': '+money(x.fromCustomer));
+    if(Number(x.fromReceiver||0)>0)srcLabels.push((x.receiver||t('receiverCol'))+(x.receivedFromVehicle?' ['+x.receivedFromVehicle+']':'')+': '+money(x.fromReceiver));
+    return `<tr>
+      <td>${fmtDate(x.date)}</td>
+      <td>${esc(x.vehicle||'—')}</td>
+      <td>${esc(x.customerId?customerName(x.customerId):'—')}</td>
+      <td>${esc(x.receiver||'—')}</td>
+      <td><b>${money(x.karaya)}</b></td>
+      <td class="amt-pos">${money(rcvd)}<div class="muted">${esc(srcLabels.join(' · ')||'—')}</div></td>
+      <td><span class="${bal>0?'amt-neg':'amt-pos'}">${money(bal)}</span></td>
+      <td>${esc(x.notes||'')}</td>
+      <td><button class="danger" data-karayadel="${x.id}">${t('delete')}</button></td>
+    </tr>`;
+  }).join('');
+  return `<section class="card">${ledgerHeader(acc.name,`<button class="secondary" onclick="window.print()">${t('print')}</button>`)}
+    <p class="muted">${t('truckNumbers')}: ${acc.trucks.length?esc(acc.trucks.join(', ')):'—'}</p>
+    <form id="addTrucksForm" class="row no-print" style="margin-bottom:12px">
+      <div class="field"><label>${t('addTrucksToAccount')}</label><input name="newTrucks" placeholder="${lang==='ur'?'مثلاً DEF-789, GHI-012':'e.g. DEF-789, GHI-012'}" required></div>
+      <button class="secondary">${t('addTrucksBtn')}</button>
+    </form>
+    <div class="grid" style="margin-bottom:12px">
+      ${metric(t('openingKarayaDue'),money(acc.opening))}
+      ${metric(t('totalKaraya'),money(st.tripTotal))}
+      ${metric(t('totalKarayaReceived'),money(st.received))}
+      ${metric(t('karayaBalance'),money(st.remaining))}
+    </div>
+    <form id="karayaForm" class="row no-print">
+      <input type="hidden" name="accountId" value="${esc(acc.id)}">
+      <div class="field"><label>${t('tripDate')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field" style="min-width:220px"><label>${t('selectTrucksHint')}</label>
+        <div class="actions" data-truck-checks="1">${acc.trucks.map(tr=>`<label style="display:inline-flex;align-items:center;gap:4px;background:#f2f6f4;padding:6px 9px;border-radius:8px;cursor:pointer"><input type="checkbox" name="vehicles" value="${esc(tr)}"><span>${esc(tr)}</span></label>`).join('')}</div>
+      </div>
+      <div class="field"><label>${t('tripKaraya')}</label><input name="karaya" type="number" step=".01" min="0" required></div>
+      ${customerPicker('customerId',false,true)}
+      <div class="field"><label>${t('receivedFromCustomer')}</label><input name="fromCustomer" type="number" step=".01" min="0" value="0"></div>
+      <div class="field"><label>${t('receiverCol')}</label><select name="receiver">${recOpts}</select></div>
+      <div class="field"><label>${t('receivedFromReceiver')}</label><input name="fromReceiver" type="number" step=".01" min="0" value="0"></div>
+      <div class="field"><label>${t('receivedFromTruck')}</label><select name="receivedFromVehicle">${truckOpts}</select></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes" placeholder="${lang==='ur'?'روٹ / تفصیل':'Route / details'}"></div>
+      <button>${t('add')}</button>
+    </form>
+    <div style="margin-top:14px">${table([t('date'),t('truckNo'),t('customer'),t('receiverCol'),t('tripKaraya'),t('karayaReceived'),t('karayaBalance'),t('notes'),t('delete')],rows)}</div>
+    <div class="no-print" style="margin-top:12px"><button class="secondary" id="backTruckAccounts">${t('backToTrucks')}</button></div>
+  </section>`;
+}
+function truckKarayaPage(){
+  normalizeTruckAccounts();
+  if(activeTruckAccountId)return truckAccountLedgerView(activeTruckAccountId);
+  let list=db.truckKaraya||[];
+  let totalTrip=list.reduce((a,x)=>a+Number(x.karaya||0),0);
+  let totalCust=list.reduce((a,x)=>a+Number(x.fromCustomer||0),0);
+  let totalRec=list.reduce((a,x)=>a+Number(x.fromReceiver||0),0);
+  let totalOpening=db.truckAccounts.reduce((a,x)=>a+Number(x.opening||0),0);
+  let totalDue=totalOpening+totalTrip-(totalCust+totalRec);
+  let accRows=db.truckAccounts.map(acc=>{
+    let st=truckAccountStats(acc);
+    return `<tr>
+      <td><b>${esc(acc.name)}</b></td>
+      <td>${acc.trucks.length?esc(acc.trucks.join(', ')):'—'}</td>
+      <td>${st.tripsCount}</td>
+      <td>${money(st.tripTotal)}</td>
+      <td class="amt-pos">${money(st.received)}</td>
+      <td><span class="${st.remaining>0?'amt-neg':'amt-pos'}">${money(st.remaining)}</span></td>
+      <td class="actions">
+        <button class="secondary" data-openacc="${acc.id}">${t('manageAccount')}</button>
+        <button class="danger" data-delacc="${acc.id}">${t('delete')}</button>
+      </td>
+    </tr>`;
+  }).join('');
+  let accOpts=`<option value="">${t('choose')}</option>`+db.truckAccounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  let recOpts=`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`+getReceivers().map(r=>`<option value="${r}">${r}</option>`).join('');
+  let custOpts=`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`+db.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  let tripRows=list.slice().reverse().flatMap(x=>{
+    let rows=[];
+    let tripAmt=Number(x.karaya||0);
+    let fromCust=Number(x.fromCustomer||0);
+    let fromRec=Number(x.fromReceiver||0);
+    let accName=truckAccountName(x.accountId);
+    let veh=x.vehicle||'—';
+    let noteBase=x.notes||'—';
+    let delBtn=`<button class="danger" data-karayadel="${x.id}">${t('delete')}</button>`;
+    if(tripAmt>0){
+      rows.push(`<tr>
+        <td>${fmtDate(x.date)}</td>
+        <td>${esc(accName)}</td>
+        <td>${esc(veh)}</td>
+        <td>${t('tripKaraya')} · ${esc(noteBase)}</td>
+        <td class="amt-neg">+${money(tripAmt)}</td>
+        <td>—</td>
+        <td>${delBtn}</td>
+      </tr>`);
+    }
+    if(fromCust>0){
+      let custLabel=x.customerId?customerName(x.customerId):t('customer');
+      rows.push(`<tr>
+        <td>${fmtDate(x.date)}</td>
+        <td>${esc(accName)}</td>
+        <td>${esc(veh)}</td>
+        <td>${t('receivedFromCustomer')}: ${esc(custLabel)}</td>
+        <td>—</td>
+        <td class="amt-pos">-${money(fromCust)}</td>
+        <td>${delBtn}</td>
+      </tr>`);
+    }
+    if(fromRec>0){
+      let recLabel=(x.receiver||t('receiverCol'))+(x.receivedFromVehicle?' ('+t('truckNo')+' '+x.receivedFromVehicle+')':'');
+      rows.push(`<tr>
+        <td>${fmtDate(x.date)}</td>
+        <td>${esc(accName)}</td>
+        <td>${esc(x.receivedFromVehicle||veh)}</td>
+        <td>${t('receivedFromReceiver')}: ${esc(recLabel)}</td>
+        <td>—</td>
+        <td class="amt-pos">-${money(fromRec)}</td>
+        <td>${delBtn}</td>
+      </tr>`);
+    }
+    return rows;
+  }).join('');
+  return `<section class="card"><h2>${t('truckLoading')}</h2>
+    <form id="truckLoadForm" class="row">
+      <div class="field"><label>${t('truckAccount')}</label><select name="accountId" id="loadAccSelect" required>${accOpts}</select></div>
+      <div class="field"><label>${t('truckNo')}</label><select name="vehicle" id="loadTruckSelect" required></select></div>
+      <div class="field"><label>${t('vendor')}</label><select name="supplierId" required>${supplierOpts()}</select></div>
+      <div class="field"><label>${t('item')}</label><select name="item" required>${itemOpts(defaultItem())}</select></div>
+      <div class="field"><label>${t('qty')}</label><input name="qty" type="number" step="1" min="1" required></div>
+      <div class="field"><label>${t('rate')}</label><input name="rate" type="number" step=".01" min="0" required></div>
+      <div class="field"><label>${t('amount')}</label><input name="amount" type="number" step=".01" readonly placeholder="Auto"></div>
+      <div class="field"><label>${t('tripDate')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes"></div>
+      <button>${t('loadTruckBtn')}</button>
+    </form>
+    <div style="margin-top:12px">${table(
+      [t('date'),t('truckAccount'),t('truckNo'),t('vendor'),t('item'),t('loadedBagsCol'),t('unloadedBagsCol'),t('remainingBagsCol'),t('amount'),t('truckStatusCol'),t('unloadDispatchBtn')],
+      (db.truckLoads||[]).slice().reverse().map(ld=>{
+        let rem=truckLoadRemaining(ld.id);
+        let unloaded=Number(ld.qty||0)-rem;
+        let stLabel=rem>0?`<span class="amt-neg">${t('statusActive')}</span>`:`<span class="amt-pos">${t('statusCompleted')}</span>`;
+        return `<tr><td>${fmtDate(ld.date)}</td><td>${esc(truckAccountName(ld.accountId))}</td><td>${esc(ld.vehicle)}</td><td>${esc(supplierName(ld.supplierId))}</td><td>${esc(itemName(ld))}</td><td>${ld.qty}</td><td>${unloaded}</td><td><b>${rem}</b></td><td>${money(ld.amount)}</td><td>${stLabel}</td><td><button type="button" class="danger" data-unloadload="${esc(ld.id)}">${t('unloadDispatchBtn')}</button></td></tr>`;
+      }).join('')
+    )}</div>
+  </section>
+  <section class="card"><h2>${t('addTruckAccount')}</h2>
+    <form id="truckAccountForm" class="row">
+      <div class="field"><label>${t('truckAccountName')}</label><input name="name" placeholder="${lang==='ur'?'مثلاً حاجی اسلم ٹرک سروس':'e.g. Haji Aslam Fleet'}" required></div>
+      <div class="field"><label>${t('truckNumbers')}</label><input name="trucks" placeholder="${lang==='ur'?'مثلاً ABC-123, XYZ-456':'e.g. ABC-123, XYZ-456'}"></div>
+      <div class="field"><label>${t('openingKarayaDue')}</label><input name="opening" type="number" step=".01" value="0"></div>
+      <button>${t('save')}</button>
+    </form>
+  </section>
+  <section class="card"><h2>${t('truckAccounts')}</h2>
+    ${table([t('truckAccount'),t('truckNumbers'),lang==='ur'?'ٹرپس':'Trips',t('totalKaraya'),t('totalKarayaReceived'),t('karayaBalance'),t('ledger')],accRows)}
+  </section>
+  <section class="card"><h2>${t('karayaEntry')}</h2>
+    <form id="karayaForm" class="row">
+      <div class="field"><label>${t('truckAccount')}</label><select name="accountId" id="karayaAccSelect" required>${accOpts}</select></div>
+      <div class="field"><label>${t('tripDate')}</label><input name="date" type="date" value="${today()}" required></div>
+      <div class="field" style="min-width:220px"><label>${t('selectTrucksHint')}</label>
+        <div class="actions" id="karayaTruckChecks"></div>
+        <input name="vehicle" id="karayaVehicleInput" placeholder="${lang==='ur'?'مثلاً ABC-123, XYZ-456':'e.g. ABC-123, XYZ-456'}" style="margin-top:6px">
+      </div>
+      <div class="field"><label>${t('tripKaraya')}</label><input name="karaya" type="number" step=".01" min="0" required></div>
+      ${customerPicker('customerId',false,true)}
+      <div class="field"><label>${t('receivedFromCustomer')}</label><input name="fromCustomer" type="number" step=".01" min="0" value="0"></div>
+      <div class="field"><label>${t('receiverCol')}</label><select name="receiver">${recOpts}</select></div>
+      <div class="field"><label>${t('receivedFromReceiver')}</label><input name="fromReceiver" type="number" step=".01" min="0" value="0"></div>
+      <div class="field"><label>${t('receivedFromTruck')}</label><select name="receivedFromVehicle" id="karayaRcvdTruckSelect"><option value="">${lang==='ur'?'کوئی نہیں':'None'}</option></select></div>
+      <div class="field"><label>${t('notes')}</label><input name="notes" placeholder="${lang==='ur'?'روٹ / تفصیل':'Route / details'}"></div>
+      <button>${t('add')}</button>
+    </form>
+  </section>
+  <section class="card"><h2>${t('karayaSummary')}</h2>
+    ${table([t('date'),t('truckAccount'),t('truckNo'),t('description'),t('tripKaraya'),t('karayaReceived'),t('delete')],tripRows)}
+  </section>`;
+}
+let activeTxTab='order';
+function transactionsPage(){
+  let tabs=[
+    ['order',t('addOrder')],
+    ['payment',t('addPaymentReceived')]
+  ];
+  let subNav=`<nav class="no-print" id="txSubNav" style="margin-bottom:12px">${tabs.map(([k,lbl])=>`<button type="button" class="${activeTxTab===k?'active':''}" data-txtab="${k}">${lbl}</button>`).join('')}</nav>`;
+  if(activeTxTab==='order'){
+    return `<section class="card">${subNav}</section>`+transactionForm('sale')+listTx('sales');
+  }
+  return `<section class="card">${subNav}</section>`+transactionForm('payment')+listTx('payments');
+}
+function render(){
+  nav();
+  $('#subhead').textContent=lang==='ur'?'سیمنٹ ڈسٹری بیوشن مینجمنٹ':'Cement Distribution Management';
+  $('#localNotice').textContent=lang==='ur'?'یہ ابتدائی ورژن اسی ڈیوائس کے براؤزر میں ڈیٹا محفوظ کرتا ہے۔ فون اور کمپیوٹر کے درمیان ڈیٹا منتقل کرنے کے لیے بیک اپ استعمال کریں۔ خودکار کلاؤڈ سنک فعال نہیں۔':'This first version saves data in this browser on this device. Use Backup / Restore to move data between your phone and computer. Automatic cloud sync is not enabled.';
+  let content=page==='home'?home():page==='customers'?customers():page==='transactions'?transactionsPage():page==='sales'?transactionForm('sale')+listTx('sales'):page==='payments'?transactionForm('payment')+listTx('payments'):page==='vendor'?suppliersPage():(page==='stockSuppliers'||page==='stock')?stockSuppliersPage():page==='receivers'?receiverPage():page==='truckKaraya'?truckKarayaPage():reports();
+  $('#app').innerHTML=content;
+  wire();
+}
+function wire(){
+  let aif=$('#addItemForm');if(aif){
+    aif.onsubmit=e=>{e.preventDefault();let name=aif.elements.itemName.value,unit=aif.elements.unit.value;if(addStockItem(name,unit)){alert(t('itemAdded'));render()}};
+    $('#app').querySelectorAll('[data-delitem]').forEach(b=>b.onclick=()=>{if(confirm(t('confirmDeleteItem'))){deleteStockItem(b.dataset.delitem);alert(t('itemDeleted'));render()}});
+  }
+  let cf=$('#customerForm');if(cf)cf.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(cf));let cleanName=String(d.name||'').trim();if(!cleanName)return;if(db.customers.some(c=>String(c.name||'').trim().toLowerCase()===cleanName.toLowerCase()))return alert(t('customerExists'));db.customers.push({...d,name:cleanName,id:crypto.randomUUID(),opening:Number(d.opening||0)});save();render()};
+  let search=$('#customerSearch');if(search){fillCustomerTable();search.oninput=()=>fillCustomerTable(search.value)}
+  let sf=$('#supplierForm');if(sf)sf.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(sf));let cleanName=String(d.name||'').trim();if(!cleanName)return;if(db.suppliers.some(s=>String(s.name||'').trim().toLowerCase()===cleanName.toLowerCase()))return alert(lang==='ur'?'اس نام کا وینڈر پہلے سے موجود ہے':'A vendor with this name already exists.');let newId=crypto.randomUUID();db.suppliers.push({...d,name:cleanName,id:newId,opening:Number(d.opening||0)});activeSupplierId=newId;save();render()};
+  let sSearch=$('#supplierSearch');if(sSearch){fillSupplierTable();sSearch.oninput=()=>fillSupplierTable(sSearch.value)}
+  let spf=$('#supplierPurchaseForm');if(spf){
+    let q=spf.elements.qty,r=spf.elements.rate,a=spf.elements.amount;
+    const calc=()=>{a.value=q.value!==''&&r.value!==''?(Number(q.value)*Number(r.value)).toFixed(2):''};
+    q.addEventListener('input',calc);r.addEventListener('input',calc);
+    spf.onsubmit=e=>{
+      e.preventDefault();let d=Object.fromEntries(new FormData(spf));
+      let qty=Number(d.qty),rate=Number(d.rate),amount=qty*rate,id=crypto.randomUUID();
+      let item=(d.item||'').trim()||defaultItem();
+      if(d.item==='__new__'){
+        let newName=(d.newItemName||'').trim();
+        let newUnit=(d.newItemUnit||'').trim()||'bags';
+        if(!newName)return alert(t('itemRequired'));
+        let existing=stockItemsCatalog().find(x=>x.name.toLowerCase()===newName.toLowerCase());
+        if(existing){
+          item=existing.name;
+        }else{
+          normalizeItems();
+          db.items.push({name:newName,unit:newUnit});
+          item=newName;
+        }
+      }
+      let spEntry={date:d.date,supplierId:d.supplierId,item,qty,rate,amount,notes:d.notes||'',id,createdAt:new Date().toISOString()};
+      if(!confirmDuplicateWarning('supplierPurchase',spEntry))return;
+      db.supplierPurchases.push(spEntry);
+      save();render();
+    };
+  }
+  let sapf=$('#supplierAddProductForm');if(sapf){
+    sapf.onsubmit=e=>{
+      e.preventDefault();
+      let d=Object.fromEntries(new FormData(sapf));
+      if(addStockItem(d.name,d.unit,{sku:d.sku,defaultRate:d.defaultRate,notes:d.notes})){
+        alert(t('itemAdded'));
+        render();
+      }
+    };
+    $('#app').querySelectorAll('[data-delprod]').forEach(b=>b.onclick=()=>{
+      if(confirm(t('confirmDeleteItem'))){
+        deleteStockItem(b.dataset.delprod);
+        alert(t('itemDeleted'));
+        render();
+      }
+    });
+  }
+  let stf=$('#supplierTxForm');if(stf){
+    let sSel=$('#supTxSelect',stf), tSel=$('#supTxType',stf);
+    let rWrap=$('#supTxReceiverWrap',stf), iWrap=$('#supTxItemWrap',stf), qWrap=$('#supTxQtyWrap',stf);
+    let iSel=$('#supTxItemSelect',stf);
+    let nuWrap=$('#supTxNewUnitWrap',stf), nnWrap=$('#supTxNewNotesWrap',stf);
+    const syncSupTx=()=>{
+      let isPay=(tSel?.value||'payment')==='payment';
+      let isNewItem=!isPay && iSel && iSel.value==='__new__';
+      if(rWrap)rWrap.style.display=isPay?'':'none';
+      if(iWrap)iWrap.style.display=isPay?'none':'';
+      if(qWrap)qWrap.style.display=isPay?'none':'';
+      if(nuWrap)nuWrap.classList.toggle('hidden',!isNewItem);
+      if(nnWrap)nnWrap.classList.toggle('hidden',!isNewItem);
+    };
+    if(iSel){iSel.addEventListener('change',syncSupTx);}
+    if(tSel){tSel.addEventListener('change',syncSupTx);syncSupTx();}
+    if(sSel){sSel.addEventListener('change',()=>{activeSupplierId=sSel.value;if($('#supplierLedgerBox'))$('#supplierLedgerBox').innerHTML=buildSupplierLedgerHtml(activeSupplierId);});}
+    stf.onsubmit=e=>{
+      e.preventDefault();let d=Object.fromEntries(new FormData(stf));
+      activeSupplierId=d.supplierId;
+      let nowIso=new Date().toISOString();
+      if(d.txType==='purchase'){
+        let itemNameVal=d.item||defaultItem();
+        if(d.item==='__new__'){
+          let nName=(d.notes||'').trim()||(lang==='ur'?'نیا آئٹم':'New Item');
+          let nUnit=(d.newItemUnit||'').trim()||'bags';
+          let nNotes=(d.newItemNotes||'').trim();
+          let existing=stockItemsCatalog().find(x=>x.name.toLowerCase()===nName.toLowerCase());
+          if(existing){itemNameVal=existing.name;}
+          else{addStockItem(nName,nUnit,{notes:nNotes});itemNameVal=nName;}
+        }
+        let qty=Number(d.qty||0), amt=Number(d.amount||0);
+        let entry={date:d.date,supplierId:d.supplierId,item:itemNameVal,qty,rate:qty?amt/qty:0,amount:amt,notes:d.notes||'',id:crypto.randomUUID(),createdAt:nowIso};
+        if(!confirmDuplicateWarning('supplierPurchase',entry))return;
+        db.supplierPurchases.push(entry);
+      }else{
+        let entry={date:d.date,supplierId:d.supplierId,receiver:d.receiver||'Online',amount:Number(d.amount||0),notes:d.notes||'',id:crypto.randomUUID(),createdAt:nowIso};
+        if(!confirmDuplicateWarning('supplierPayment',entry))return;
+        db.supplierPayments.push(entry);
+      }
+      save();render();
+    };
+  }
+  let spay=$('#supplierPayForm');if(spay)spay.onsubmit=e=>{
+    e.preventDefault();let d=Object.fromEntries(new FormData(spay));
+    let spayEntry={date:d.date,supplierId:d.supplierId,receiver:d.receiver||'Online',amount:Number(d.amount),notes:d.notes||'',id:crypto.randomUUID(),createdAt:new Date().toISOString()};
+    if(!confirmDuplicateWarning('supplierPayment',spayEntry))return;
+    db.supplierPayments.push(spayEntry);
+    save();render();
+  };
+  if($('#supplierPurchasesTable')){
+    $('#supplierPurchasesTable').innerHTML=table([t('date'),t('vendor'),t('item'),t('qty'),t('rate'),t('amount'),t('notes'),t('delete')],db.supplierPurchases.slice().reverse().map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(supplierName(x.supplierId))}</td><td>${esc(itemName(x))}</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.amount)}</td><td>${esc(x.notes)}</td><td><button class="danger" data-spurchdel="${x.id}">${t('delete')}</button></td></tr>`).join(''));
+    $('#supplierPurchasesTable').querySelectorAll('[data-spurchdel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){let p=db.supplierPurchases.find(x=>x.id===b.dataset.spurchdel);if(p&&p.stockId)db.stock=db.stock.filter(s=>s.id!==p.stockId);db.supplierPurchases=db.supplierPurchases.filter(x=>x.id!==b.dataset.spurchdel);save();render()}});
+  }
+  if($('#supplierPaymentsTable')){
+    $('#supplierPaymentsTable').innerHTML=table([t('date'),t('vendor'),t('paidFrom'),t('amount'),t('notes'),t('delete')],db.supplierPayments.slice().reverse().map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(supplierName(x.supplierId))}</td><td>${esc(receiverName(x.receiver||'Online'))}</td><td>${money(x.amount)}</td><td>${esc(x.notes)}</td><td><button class="danger" data-spaydel="${x.id}">${t('delete')}</button></td></tr>`).join(''));
+    $('#supplierPaymentsTable').querySelectorAll('[data-spaydel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.supplierPayments=db.supplierPayments.filter(x=>x.id!==b.dataset.spaydel);save();render()}});
+  }
+  let tf=$('#txForm');if(tf&&page==='sales'){
+    let tlSel=$('#saleTruckLoadSelect',tf);
+    let itemSel=tf.elements.item;
+    let qtyInp=tf.elements.qty;
+    const onLoadChange=()=>{
+      if(!tlSel)return;
+      let ld=(db.truckLoads||[]).find(x=>x.id===tlSel.value);
+      if(ld){
+        if(itemSel)itemSel.value=ld.item||defaultItem();
+        if(qtyInp)qtyInp.max=String(truckLoadRemaining(ld.id));
+      }
+    };
+    if(tlSel){tlSel.addEventListener('change',onLoadChange);onLoadChange();}
+  }
+  if(tf&&(page==='sales'||(page==='transactions'&&activeTxTab==='order')||page==='stockSuppliers'||page==='stock')){let qty=tf.elements.qty,rate=tf.elements.rate,amount=tf.elements.amount;if(amount){amount.readOnly=true;amount.placeholder='Automatically calculated';const calc=()=>{const q=Math.abs(Number(qty.value)),r=Number(rate.value);amount.value=qty.value!==''&&rate.value!==''?(q*r).toFixed(2):''};qty.addEventListener('input',calc);rate.addEventListener('input',calc)}}
+  if(tf)tf.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(tf));let isStockPage=(page==='stockSuppliers'||page==='stock');let isSale=(page==='sales'||(page==='transactions'&&activeTxTab==='order'));let isPay=(page==='payments'||(page==='transactions'&&activeTxTab==='payment'));if(d.customerId===undefined&&!isStockPage)return alert(t('customerRequired'));let item=(d.item||'').trim()||defaultItem();if(isSale){
+  d.qty=Number(d.qty);d.rate=Number(d.rate);
+  let loadId=d.truckLoadId||'';
+  let ld=(db.truckLoads||[]).find(x=>x.id===loadId);
+  if(!ld)return alert(t('truckLoadRequired'));
+  let rem=truckLoadRemaining(loadId);
+  if(d.qty>rem)return alert(t('unloadQtyExceedErr').replace('{qty}',d.qty).replace('{rem}',rem).replace('{truck}',ld.vehicle));
+  item=ld.item||item;
+  if(!checkStockBeforeSale(d.qty,item))return;
+  d.amount=d.qty*d.rate;
+  let rcvdAmt=Number(d.receivedAmount||0);
+  let rcvdBy=(d.receiver||'').trim();
+  let sEntry={...d,item,vehicle:ld.vehicle,truckAccountId:ld.accountId,id:crypto.randomUUID(),createdAt:new Date().toISOString()};
+  if(!confirmDuplicateWarning('sales',sEntry))return;
+  db.sales.push(sEntry);
+  if(rcvdAmt>0 && rcvdBy){
+    let recName=getReceivers().includes(rcvdBy)?rcvdBy:'Online';
+    db.payments.push({date:d.date,customerId:d.customerId,receiver:recName,amount:rcvdAmt,notes:(lang==='ur'?'سیل وصولی · ':'Sale receipt · ')+rcvdBy+(d.notes?' · '+d.notes:''),id:crypto.randomUUID(),createdAt:new Date().toISOString()});
+  }
+}else if(isPay){let pEntry={...d,amount:Number(d.amount),receiver:d.receiver||getReceivers()[0],id:crypto.randomUUID(),createdAt:new Date().toISOString()};if(!confirmDuplicateWarning('payments',pEntry))return;db.payments.push(pEntry)}else if(isStockPage){
+  return alert(lang==='ur'?'اسٹاک صرف ٹرک لوڈنگ کے ذریعے شامل کیا جا سکتا ہے':'Stock can only be added through Truck Loading.');
+}save();render()};
+  $('#app').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){let k=page==='sales'?'sales':page==='payments'?'payments':(page==='transactions'?(activeTxTab==='order'?'sales':'payments'):'stock');db[k]=db[k].filter(x=>x.id!==b.dataset.del);save();render()}});
+  if($('#stockLedgerTable')){
+    const drawStockLedger=()=>{
+      let it=$('#stockLedgerItem')?.value||'';
+      let f=$('#stockLedgerFrom')?.value||'';
+      let to=$('#stockLedgerTo')?.value||'';
+      $('#stockLedgerTable').innerHTML=table([t('date'),t('item'),t('type'),t('party'),t('buyBags'),t('saleBags'),t('runningBags')],buildStockLedgerRows(f,to,it));
+    };
+    drawStockLedger();
+    ['stockLedgerItem','stockLedgerFrom','stockLedgerTo'].forEach(id=>$('#'+id)?.addEventListener('input',drawStockLedger));
+    $('#stockLedgerClear')?.addEventListener('click',()=>{$('#stockLedgerItem').value='';$('#stockLedgerFrom').value='';$('#stockLedgerTo').value='';drawStockLedger();});
+  }
+  if($('#entryTable')){const draw=()=>{let q=($('#entrySearch').value||'').toLowerCase(),df=$('#entryDateFilter').value,cf=$('#createdDateFilter').value;let txKey=(page==='stockSuppliers'||page==='stock')?'stock':(page==='transactions'?(activeTxTab==='order'?'sales':'payments'):page);let showItem=(page==='sales'||txKey==='stock');let rows=db[txKey].filter(x=>{let who=(x.customerId?customerName(x.customerId):(x.supplierId?supplierName(x.supplierId):t('purchase')))+' '+(showItem?itemName(x):'');let created=x.createdAt?x.createdAt.slice(0,10):'';return who.toLowerCase().includes(q)&&(!df||x.date===df)&&(!cf||created===cf)}).slice().reverse().map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${x.createdAt?(fmtDate(x.createdAt.slice(0,10))+' '+new Date(x.createdAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):t('unknown')}</td><td>${x.customerId?esc(customerName(x.customerId)):(txKey==='stock'?esc(x.supplierId?supplierName(x.supplierId):t('purchase')):esc(x.receiver||''))}</td>${showItem?`<td>${esc(itemName(x))}</td>`:''}<td>${txKey==='stock'?x.qty+' '+t('bags')+(x.amount?' · '+money(x.amount):''):money(x.amount)}</td><td>${esc((x.supplierId?supplierName(x.supplierId)+' · ':'')+(x.method||x.notes||''))}</td><td><button class="danger" data-del="${x.id}">${t('delete')}</button></td></tr>`).join('');let hdrs=[t('date'),t('entryDate'),txKey==='stock'?t('vendor'):txKey==='payments'?t('receiver'):t('customer')];if(showItem)hdrs.push(t('item'));hdrs.push(txKey==='stock'?t('qty'):t('amount'),t('notes'),t('delete'));$('#entryTable').innerHTML=table(hdrs,rows);$('#entryTable').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){if(txKey==='stock'){let s=db.stock.find(x=>x.id===b.dataset.del);if(s&&s.purchaseId)db.supplierPurchases=db.supplierPurchases.filter(p=>p.id!==s.purchaseId);}db[txKey]=db[txKey].filter(x=>x.id!==b.dataset.del);save();render()}})};['entrySearch','entryDateFilter','createdDateFilter'].forEach(id=>$('#'+id).addEventListener('input',draw));$('#applyEntryFilters').onclick=draw;$('#clearEntryFilters').onclick=()=>{$('#entrySearch').value='';$('#entryDateFilter').value='';$('#createdDateFilter').value='';draw()};draw()}
+  let arf=$('#addReceiverForm');if(arf){
+    arf.onsubmit=e=>{e.preventDefault();let name=arf.elements.name.value;if(addReceiverAccount(name))render();};
+    $('#app').querySelectorAll('[data-editrec]').forEach(b=>b.onclick=()=>{
+      let oldName=b.dataset.editrec;
+      let nextName=prompt(lang==='ur'?`"${oldName}" کا نیا نام لکھیں:`:`Enter new name for receiver "${oldName}":`, oldName);
+      if(nextName===null)return;
+      if(renameReceiverAccount(oldName,nextName)){
+        alert(lang==='ur'?'وصول کنندہ کا نام تبدیل ہوگیا۔':'Receiver name updated.');
+        render();
+      }
+    });
+    $('#app').querySelectorAll('[data-delrec]').forEach(b=>b.onclick=()=>{
+      let r=b.dataset.delrec;
+      let list=getReceivers();
+      if(list.length<=1){
+        alert(lang==='ur'?'کم از کم ایک اکاؤنٹ ہونا ضروری ہے':'At least one receiver account is required');
+        return;
+      }
+      if(!confirm(lang==='ur'?`کیا آپ وصول کنندہ "${r}" کو حذف کرنا چاہتے ہیں؟`:`Delete receiver account "${r}"?`))return;
+      let st=receiverTotals(r);
+      let txCount=db.payments.filter(x=>receiverName(x.receiver)===r).length
+        +db.supplierPayments.filter(x=>receiverName(x.receiver||'Online')===r).length
+        +db.receiverOutflows.filter(x=>receiverName(x.receiver)===r).length
+        +receiverTransfers().filter(x=>x.from===r||x.to===r).length
+        +(db.truckKaraya||[]).filter(x=>Number(x.fromReceiver||0)>0&&receiverName(x.receiver)===r).length;
+      if(Math.abs(st.balance)>0.005||txCount>0){
+        let warn=lang==='ur'
+          ?`اس اکاؤنٹ کا بیلنس ${money(st.balance)} ہے اور اس میں ${txCount} اندراجات موجود ہیں۔ کیا آپ واقعی آگے بڑھنا چاہتے ہیں؟`
+          :`This receiver still has a balance of ${money(st.balance)} and ${txCount} linked transaction(s). Are you sure you want to continue?`;
+        if(!confirm(warn))return;
+      }
+      let typed=prompt(lang==='ur'?`حذف کرنے کی تصدیق کے لیے وصول کنندہ کا پورا نام "${r}" لکھیں:`:`Type the exact receiver name "${r}" to confirm deletion:`);
+      if(typed===null)return;
+      if(typed.trim().toLowerCase()!==String(r).trim().toLowerCase()){
+        alert(lang==='ur'?'نام درست نہیں ملا۔ حذف کرنا منسوخ کر دیا گیا۔':'Receiver name did not match. Deletion cancelled.');
+        return;
+      }
+      if(deleteReceiverAccount(r)){
+        alert(lang==='ur'?'وصول کنندہ حذف ہوگیا۔':'Receiver deleted.');
+        render();
+      }
+    });
+  }
+  let of=$('#outflowForm');if(of)of.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(of));d.amount=Number(d.amount);if(d.purposeCustom.trim())d.purpose=d.purposeCustom.trim();delete d.purposeCustom;let oEntry={...d,id:crypto.randomUUID(),createdAt:new Date().toISOString()};if(!confirmDuplicateWarning('outflow',oEntry))return;db.receiverOutflows.push(oEntry);save();render()};
+  let trf=$('#transferForm');if(trf)trf.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(trf));if(d.from===d.to)return alert(lang==='ur'?'رقم دینے اور وصول کرنے والا اکاؤنٹ مختلف ہونا چاہیے':'From and To accounts must be different');d.amount=Number(d.amount);let trEntry={...d,id:crypto.randomUUID(),createdAt:new Date().toISOString()};if(!confirmDuplicateWarning('transfer',trEntry))return;db.receiverTransfers.push(trEntry);save();render()};
+  if($('#txSubNav'))$('#txSubNav').querySelectorAll('[data-txtab]').forEach(b=>b.onclick=()=>{activeTxTab=b.dataset.txtab;render();});
+  if($('#receiverSubNav'))$('#receiverSubNav').querySelectorAll('[data-rectab]').forEach(b=>b.onclick=()=>{activeReceiverTab=b.dataset.rectab;render();});
+  if($('#receiverDateFilter')){
+    drawReceiverLedger();
+    ['receiverAccountFilter','receiverTypeFilter','receiverDateFilter'].forEach(id=>$('#'+id)?.addEventListener('input',()=>{receiverShowAll=false;drawReceiverLedger();}));
+    $('#receiverDateClear')?.addEventListener('click',()=>{$('#receiverDateFilter').value='';$('#receiverAccountFilter').value='all';$('#receiverTypeFilter').value='all';receiverShowAll=false;drawReceiverLedger();});
+    $('#receiverToggleAll')?.addEventListener('click',()=>{receiverShowAll=!receiverShowAll;drawReceiverLedger();});
+  }
+  $('#app').querySelectorAll('[data-transferdel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.receiverTransfers=db.receiverTransfers.filter(x=>x.id!==b.dataset.transferdel);save();render()}});
+  $('#app').querySelectorAll('[data-outdel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.receiverOutflows=db.receiverOutflows.filter(x=>x.id!==b.dataset.outdel);save();render()}});
+  if($('#reportSubNav')){
+    $('#reportSubNav').querySelectorAll('[data-rtab]').forEach(b=>b.onclick=()=>{activeReportTab=b.dataset.rtab;render();});
+    report();
+    $('#runReport')?.addEventListener('click',()=>report());
+    $('#clearReportFilters')?.addEventListener('click',()=>{
+      if($('#from'))$('#from').value='';
+      if($('#to'))$('#to').value='';
+      if($('#reportCustomer'))$('#reportCustomer').value='all';
+      if($('#reportReceiver'))$('#reportReceiver').value='all';
+      if($('#reportReceiverDate'))$('#reportReceiverDate').value='';
+      if($('#reportSupplier'))$('#reportSupplier').value='all';
+      if($('#reportEntryDate'))$('#reportEntryDate').value='';
+      if($('#reportItem'))$('#reportItem').value='';
+      if($('#reportTruckAccount'))$('#reportTruckAccount').value='all';
+      report();
+    });
+  }
+  let taf=$('#truckAccountForm');if(taf)taf.onsubmit=e=>{
+    e.preventDefault();let d=Object.fromEntries(new FormData(taf));
+    let name=(d.name||'').trim();if(!name)return;
+    let trucks=String(d.trucks||'').split(',').map(s=>s.trim()).filter(Boolean);
+    db.truckAccounts.push({id:crypto.randomUUID(),name,trucks,opening:Number(d.opening||0)});
+    save();alert(t('truckAccountAdded'));render();
+  };
+  $('#app').querySelectorAll('[data-openacc]').forEach(b=>b.onclick=()=>{activeTruckAccountId=b.dataset.openacc;render();});
+  $('#app').querySelectorAll('[data-delacc]').forEach(b=>b.onclick=()=>{
+    if(confirm(t('confirmDeleteTruckAccount'))){
+      db.truckAccounts=db.truckAccounts.filter(a=>a.id!==b.dataset.delacc);
+      if(activeTruckAccountId===b.dataset.delacc)activeTruckAccountId='';
+      save();render();
+    }
+  });
+  let backAcc=$('#backTruckAccounts');if(backAcc)backAcc.onclick=()=>{activeTruckAccountId='';render();};
+  let tlf=$('#truckLoadForm');if(tlf){
+    let lItemSel=$('#loadItemSelect',tlf);
+    let lNewNameWrap=$('#loadNewItemNameWrap',tlf);
+    let lNewUnitWrap=$('#loadNewItemUnitWrap',tlf);
+    let lNewName=$('#loadNewItemName',tlf);
+    let lNewUnit=$('#loadNewItemUnit',tlf);
+    const syncLoadItem=()=>{
+      let isNew=lItemSel&&lItemSel.value==='__new__';
+      if(lNewNameWrap)lNewNameWrap.classList.toggle('hidden',!isNew);
+      if(lNewUnitWrap)lNewUnitWrap.classList.toggle('hidden',!isNew);
+      if(lNewName)lNewName.required=Boolean(isNew);
+      if(lNewUnit)lNewUnit.required=Boolean(isNew);
+    };
+    if(lItemSel){lItemSel.addEventListener('change',syncLoadItem);syncLoadItem();}
+    let lAcc=$('#loadAccSelect',tlf), lVeh=$('#loadTruckSelect',tlf);
+    let q=tlf.elements.qty, r=tlf.elements.rate, a=tlf.elements.amount;
+    const calcLoad=()=>{a.value=q.value!==''&&r.value!==''?(Number(q.value)*Number(r.value)).toFixed(2):''};
+    q.addEventListener('input',calcLoad);r.addEventListener('input',calcLoad);
+    const syncLoadTrucks=()=>{
+      if(!lAcc||!lVeh)return;
+      let acc=db.truckAccounts.find(x=>x.id===lAcc.value);
+      let trucks=acc?acc.trucks:[];
+      lVeh.innerHTML=`<option value="">${t('choose')}</option>`+trucks.map(tr=>{
+        let active=truckActiveLoad(tr);
+        let rem=active?truckLoadRemaining(active.id):0;
+        return `<option value="${esc(tr)}"${active?' disabled':''}>${esc(tr)}${active?' ('+rem+' '+t('bags')+' left)':''}</option>`;
+      }).join('');
+    };
+    if(lAcc){lAcc.addEventListener('change',syncLoadTrucks);syncLoadTrucks();}
+    tlf.onsubmit=e=>{
+      e.preventDefault();
+      let d=Object.fromEntries(new FormData(tlf));
+      let veh=(d.vehicle||'').trim();
+      if(!d.accountId||!veh)return alert(t('truckLoadRequired'));
+      let active=truckActiveLoad(veh);
+      if(active){
+        let rem=truckLoadRemaining(active.id);
+        return alert(t('truckNotUnloadedErr').replace('{rem}',rem));
+      }
+      let qty=Number(d.qty||0), rate=Number(d.rate||0), amount=qty*rate;
+      let item=(d.item||'').trim()||defaultItem();
+      let loadId=crypto.randomUUID(), stockId=crypto.randomUUID(), purchaseId=crypto.randomUUID();
+      let nowIso=new Date().toISOString();
+      let ldEntry={id:loadId,accountId:d.accountId,vehicle:veh,supplierId:d.supplierId,item,qty,rate,amount,date:d.date,notes:(d.notes||'').trim(),stockId,purchaseId,createdAt:nowIso};
+      if(!confirmDuplicateWarning('stock',{date:d.date,item,qty,amount,supplierId:d.supplierId}))return;
+      db.truckLoads.push(ldEntry);
+      db.stock.push({id:stockId,date:d.date,item,direction:'in',qty,rate,amount,supplierId:d.supplierId,truckLoadId:loadId,notes:`Truck ${veh} loaded`+(d.notes?' — '+d.notes:''),createdAt:nowIso});
+      db.supplierPurchases.push({id:purchaseId,date:d.date,supplierId:d.supplierId,item,qty,rate,amount,stockId,truckLoadId:loadId,notes:`Truck ${veh} load`+(d.notes?' — '+d.notes:''),createdAt:nowIso});
+      save();alert(t('truckLoadedMsg'));render();
+    };
+  }
+  let atf=$('#addTrucksForm');if(atf)atf.onsubmit=e=>{
+    e.preventDefault();
+    let d=Object.fromEntries(new FormData(atf));
+    let incoming=String(d.newTrucks||'').split(',').map(s=>s.trim()).filter(Boolean);
+    if(!incoming.length)return alert(t('enterTrucksRequired'));
+    let acc=db.truckAccounts.find(a=>a.id===activeTruckAccountId);
+    if(!acc)return;
+    let existingLower=new Set((acc.trucks||[]).map(x=>String(x).toLowerCase()));
+    let added=0;
+    for(let tr of incoming){
+      if(!existingLower.has(tr.toLowerCase())){
+        acc.trucks.push(tr);
+        existingLower.add(tr.toLowerCase());
+        added++;
+      }
+    }
+    if(added>0){save();alert(t('trucksAdded'));render();}
+  };
+  let kf=$('#karayaForm');if(kf){
+    let accSel=$('#karayaAccSelect',kf);
+    let checksBox=$('#karayaTruckChecks',kf);
+    let rcvdTruckSel=$('#karayaRcvdTruckSelect',kf);
+    const syncTruckOptions=()=>{
+      if(!accSel||!checksBox)return;
+      let acc=db.truckAccounts.find(a=>a.id===accSel.value);
+      let trucks=acc?acc.trucks:[];
+      checksBox.innerHTML=trucks.map(tr=>`<label style="display:inline-flex;align-items:center;gap:4px;background:#f2f6f4;padding:6px 9px;border-radius:8px;cursor:pointer"><input type="checkbox" name="vehicles" value="${esc(tr)}"><span>${esc(tr)}</span></label>`).join('');
+      if(rcvdTruckSel){
+        let prev=rcvdTruckSel.value;
+        rcvdTruckSel.innerHTML=`<option value="">${lang==='ur'?'کوئی نہیں':'None'}</option>`+trucks.map(tr=>`<option value="${esc(tr)}">${esc(tr)}</option>`).join('');
+        if(prev&&trucks.includes(prev))rcvdTruckSel.value=prev;
+      }
+    };
+    if(accSel){accSel.addEventListener('change',syncTruckOptions);syncTruckOptions();}
+    kf.onsubmit=e=>{
+      e.preventDefault();let fd=new FormData(kf);let d=Object.fromEntries(fd);
+      let accountId=d.accountId||activeTruckAccountId;
+      if(!accountId)return alert(t('truckAccountRequired'));
+      let checkedTrucks=fd.getAll('vehicles').map(s=>String(s||'').trim()).filter(Boolean);
+      let manualTrucks=String(d.vehicle||'').split(',').map(s=>s.trim()).filter(Boolean);
+      let trucks=[...new Set([...checkedTrucks,...manualTrucks])];
+      let totalKaraya=Number(d.karaya||0);
+      let fromCustomer=Number(d.fromCustomer||0);
+      let fromReceiver=Number(d.fromReceiver||0);
+      let receivedFromVehicle=(d.receivedFromVehicle||'').trim()||(trucks.length===1?trucks[0]:'');
+      let nowIso=new Date().toISOString();
+      if(trucks.length>1){
+        let perTruckKaraya=totalKaraya/trucks.length;
+        let perTruckCust=fromCustomer/trucks.length;
+        let perTruckRec=fromReceiver/trucks.length;
+        let batchId=crypto.randomUUID();
+        let entries=trucks.map((veh,idx)=>({
+          accountId,
+          date:d.date,
+          vehicle:veh,
+          karaya:perTruckKaraya,
+          customerId:d.customerId||'',
+          fromCustomer:idx===0?perTruckCust+(fromCustomer-perTruckCust*trucks.length):perTruckCust,
+          receiver:d.receiver||'',
+          fromReceiver:idx===0?perTruckRec+(fromReceiver-perTruckRec*trucks.length):perTruckRec,
+          receivedFromVehicle:receivedFromVehicle||veh,
+          notes:(d.notes||'').trim(),
+          batchId,
+          id:crypto.randomUUID(),
+          createdAt:nowIso
+        }));
+        if(!confirmDuplicateWarning('truckKaraya',entries[0]))return;
+        db.truckKaraya.push(...entries);
+      }else{
+        let kEntry={
+          accountId,
+          date:d.date,
+          vehicle:trucks[0]||'',
+          karaya:totalKaraya,
+          customerId:d.customerId||'',
+          fromCustomer,
+          receiver:d.receiver||'',
+          fromReceiver,
+          receivedFromVehicle,
+          notes:(d.notes||'').trim(),
+          id:crypto.randomUUID(),
+          createdAt:nowIso
+        };
+        if(!confirmDuplicateWarning('truckKaraya',kEntry))return;
+        db.truckKaraya.push(kEntry);
+      }
+      save();render();
+    };
+  }
+  $('#app').querySelectorAll('[data-unloadload]').forEach(b=>b.onclick=()=>{
+    let loadId=b.dataset.unloadload;
+    let ld=(db.truckLoads||[]).find(x=>x.id===loadId);
+    if(!ld)return;
+    let soldBags=(db.sales||[]).filter(s=>s.truckLoadId===loadId).reduce((a,s)=>a+Number(s.qty||0),0);
+    if(soldBags>0){
+      return alert(t('unloadDispatchBlocked').replace('{count}',soldBags));
+    }
+    if(!confirm(t('confirmUnloadDispatch')))return;
+    db.truckLoads=(db.truckLoads||[]).filter(x=>x.id!==loadId);
+    db.stock=(db.stock||[]).filter(s=>s.truckLoadId!==loadId && (!ld.stockId || s.id!==ld.stockId));
+    db.supplierPurchases=(db.supplierPurchases||[]).filter(p=>p.truckLoadId!==loadId && (!ld.purchaseId || p.id!==ld.purchaseId));
+    save();
+    alert(t('dispatchUnloadedMsg'));
+    render();
+  });
+  $('#app').querySelectorAll('[data-karayadel]').forEach(b=>b.onclick=()=>{if(confirm(t('confirm'))){db.truckKaraya=db.truckKaraya.filter(x=>x.id!==b.dataset.karayadel);save();render()}});
+  wireCustomerPickers($('#app'));
+  if($('#csvBtn'))$('#csvBtn').onclick=csv;
+}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'ur':'en';document.documentElement.dir=lang==='ur'?'rtl':'ltr';$('#langBtn').textContent=lang==='ur'?'English':'اردو';render()};
+$('#backupBtn').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'abid-naseer-backup.json');
+$('#restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.customers||!d.sales||!d.payments||!d.stock)throw Error();d.receiverOutflows=d.receiverOutflows||[];d.receiverTransfers=d.receiverTransfers||[];
+d.truckKaraya=d.truckKaraya||[];
+d.truckAccounts=d.truckAccounts||[];
+d.truckLoads=d.truckLoads||[];d.suppliers=d.suppliers||[];d.supplierPurchases=d.supplierPurchases||[];d.supplierPayments=d.supplierPayments||[];d.items=(d.items||[{name:'Pakcem Cement',unit:'bags'}]).map(x=>typeof x==='string'?{name:x,unit:'bags'}:{name:x.name||x,unit:x.unit||'bags'});d.receivers=Array.isArray(d.receivers)&&d.receivers.length?d.receivers:[...DEFAULT_RECEIVERS];db=d;save();render();alert(t('saved'))}catch{alert('Invalid backup file')}e.target.value=''};
+$('#restoreFile').style.display='none';let restoreBtn=document.createElement('button');restoreBtn.className='secondary';restoreBtn.textContent='Restore';restoreBtn.onclick=()=>$('#restoreFile').click();document.querySelector('header .actions').appendChild(restoreBtn);
+render();
+</script></body></html>
