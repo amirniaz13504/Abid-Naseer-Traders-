@@ -1,0 +1,44 @@
+
+name: Build Abid Naseer Traders APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract Android project
+        run: |
+          unzip -q AbidNaseerTraders_Android_MobileBuild.zip -d extracted
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: extracted/AbidNaseerTradersAndroidProject
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abid-Naseer-Traders-APK
+          path: extracted/AbidNaseerTradersAndroidProject/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
