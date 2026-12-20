@@ -3,7 +3,8 @@ name: Build Abid Naseer Traders APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -11,8 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -21,81 +23,194 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Extract Android project
         run: |
+          mkdir -p extracted
+
+          if [ ! -f "AbidNaseerTraders_Android_MobileBuild.zip" ]; then
+            echo "ERROR: Android project ZIP not found!"
+            exit 1
+          fi
+
           unzip -q AbidNaseerTraders_Android_MobileBuild.zip -d extracted
 
-      - name: Apply app logo
+          PROJECT_DIR=$(find "$GITHUB_WORKSPACE/extracted" \
+            -type f -name gradlew -printf '%h\n' | head -n 1)
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: Gradle project not found!"
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Project found: $PROJECT_DIR"
+
+      - name: Apply company logo to Android app
         run: |
-          python3 - <<'EOF'
-          import glob, os, re, shutil, subprocess, sys
+          python3 -m pip install --quiet Pillow
 
-          src = None
-          for candidate in ("logo.png", "Logo.png", "logo.jpg", "logo.jpeg", "logo.webp"):
-              if os.path.exists(candidate):
-                  src = candidate
-                  break
+          python3 - <<'PY'
+          import os
+          import glob
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from PIL import Image
 
-          if not src:
-              for root, _, files in os.walk("."):
-                  if root.startswith("./extracted") or root.startswith("./.git"):
-                      continue
-                  for fn in files:
-                      if fn.lower().startswith("logo."):
-                          src = os.path.join(root, fn)
-                          break
-                  if src:
-                      break
+          logo_path = Path("logo.png")
 
-          if not src:
-              print("WARNING: No logo file found in repo; keeping existing project icons.")
-              sys.exit(0)
+          if not logo_path.is_file():
+              raise SystemExit("ERROR: logo.png is missing from repository root!")
 
-          print("Using logo file:", src)
+          project = Path(os.environ["PROJECT_DIR"])
 
-          try:
-              from PIL import Image
-          except ImportError:
-              subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "Pillow"])
-              from PIL import Image
+          with Image.open(logo_path) as original:
+              logo = original.convert("RGBA")
 
-          normalized_logo = "logo_normalized.png"
-          try:
-              with Image.open(src) as img:
-                  img = img.convert("RGBA")
-                  img.save(normalized_logo, format="PNG")
-          except Exception as e:
-              print("WARNING: Could not decode logo with Pillow:", e)
-              shutil.copyfile(src, normalized_logo)
+          manifests = list(project.glob("**/src/main/AndroidManifest.xml"))
 
-          res_dirs = sorted(set(glob.glob("extracted/**/src/main/res", recursive=True)))
-          if not res_dirs:
-              res_dirs = sorted(set(glob.glob("extracted/**/res", recursive=True)))
+          if not manifests:
+              raise SystemExit("ERROR: AndroidManifest.xml not found!")
 
-          updated = 0
-          for res in res_dirs:
-              for pattern in (
-                  "mipmap-*/ic_launcher.png",
-                  "mipmap-*/ic_launcher_round.png",
-                  "mipmap-*/ic_launcher_foreground.png",
-                  "drawable*/ic_launcher.png",
-                  "drawable*/ic_launcher_round.png",
-                  "drawable*/ic_launcher_foreground.png",
-                  "drawable*/logo.png",
-              ):
-                  for target in glob.glob(os.path.join(res, pattern)):
-                      try:
-                          with Image.open(normalized_logo) as im:
-                              size = im.size
-                              try:
-                                  with Image.open(target) as orig:
-                                      if orig.size[0] > 0 and orig.size[1] > 0:
-                                          size = orig.size
-                              except Exception:
-                                  pass
-                              im.resize(size, Image.Resampling.LANCZOS).save(target, format="PNG")
-                      except Exception:
-                          shutil.copyfile(normalized_logo, target)
-                      print("Updated:", target)
-                      updated += 1
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
 
+          densities = {
+              "mdpi": 1,
+              "hdpi": 1.5,
+              "xhdpi": 2,
+              "xxhdpi": 3,
+              "xxxhdpi": 4
+          }
+
+          for manifest in manifests:
+
+              # Android module root, for example extracted/app
+              module = manifest.parent.parent.parent
+
+              # Correct resource folder: module/src/main/res
+              res = manifest.parent / "res"
+              res.mkdir(parents=True, exist_ok=True)
+
+              print("Updating module:", module)
+
+              for density, scale in densities.items():
+
+                  folder = res / f"mipmap-{density}"
+                  folder.mkdir(parents=True, exist_ok=True)
+
+                  # Standard launcher icon
+                  size = round(48 * scale)
+                  canvas = Image.new(
+                      "RGBA", (size, size), (0, 0, 0, 0)
+                  )
+
+                  icon = logo.copy()
+                  icon.thumbnail(
+                      (round(size * 0.82), round(size * 0.82)),
+                      Image.Resampling.LANCZOS
+                  )
+
+                  x = (size - icon.width) // 2
+                  y = (size - icon.height) // 2
+                  canvas.alpha_composite(icon, (x, y))
+
+                  canvas.save(folder / "ic_launcher.png")
+                  canvas.save(folder / "ic_launcher_round.png")
+
+                  # Adaptive icon foreground: 108dp canvas
+                  fg_size = round(108 * scale)
+                  foreground = Image.new(
+                      "RGBA",
+                      (fg_size, fg_size),
+                      (0, 0, 0, 0)
+                  )
+
+                  icon = logo.copy()
+                  icon.thumbnail(
+                      (round(66 * scale), round(66 * scale)),
+                      Image.Resampling.LANCZOS
+                  )
+
+                  x = (fg_size - icon.width) // 2
+                  y = (fg_size - icon.height) // 2
+                  foreground.alpha_composite(icon, (x, y))
+
+                  foreground.save(
+                      folder / "ic_launcher_foreground.png"
+                  )
+
+              # Adaptive icon XML for Android 8+
+              adaptive = res / "mipmap-anydpi-v26"
+              adaptive.mkdir(parents=True, exist_ok=True)
+
+              adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
+              <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+                  <background android:drawable="@drawable/ic_launcher_background"/>
+                  <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+              </adaptive-icon>
+              """
+
+              (adaptive / "ic_launcher.xml").write_text(adaptive_xml)
+              (adaptive / "ic_launcher_round.xml").write_text(adaptive_xml)
+
+              # White adaptive icon background
+              drawable = res / "drawable"
+              drawable.mkdir(parents=True, exist_ok=True)
+
+              background_xml = """<?xml version="1.0" encoding="utf-8"?>
+              <shape xmlns:android="http://schemas.android.com/apk/res/android"
+                  android:shape="rectangle">
+                  <solid android:color="#FFFFFF"/>
+              </shape>
+              """
+
+              (drawable / "ic_launcher_background.xml").write_text(
+                  background_xml
+              )
+
+              # Set launcher icon references in manifest
+              tree = ET.parse(manifest)
+              root = tree.getroot()
+
+              application = root.find("application")
+
+              if application is None:
+                  raise SystemExit("ERROR: application element not found!")
+
+              application.set(
+                  "{" + android_ns + "}icon",
+                  "@mipmap/ic_launcher"
+              )
+
+              application.set(
+                  "{" + android_ns + "}roundIcon",
+                  "@mipmap/ic_launcher_round"
+              )
+
+              tree.write(
+                  manifest,
+                  encoding="utf-8",
+                  xml_declaration=True
+              )
+
+              print("Logo applied successfully:", manifest)
+
+          print("SUCCESS: Company launcher icons created!")
+          PY
+
+      - name: Build Android APK
+        run: |
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew --no-daemon clean assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abid-Naseer-Traders-APK
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
+          retention-days: 30
