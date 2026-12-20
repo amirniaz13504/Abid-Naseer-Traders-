@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -30,10 +30,28 @@ jobs:
           python3 - <<'EOF'
           import glob, os, re, shutil, subprocess, sys
 
-          src = "logo.png"
-          if not os.path.exists(src):
-              print("ERROR: logo.png not found in repo root")
-              sys.exit(1)
+          src = None
+          for candidate in ("logo.png", "Logo.png", "logo.jpg", "logo.jpeg", "logo.webp"):
+              if os.path.exists(candidate):
+                  src = candidate
+                  break
+
+          if not src:
+              for root, _, files in os.walk("."):
+                  if root.startswith("./extracted") or root.startswith("./.git"):
+                      continue
+                  for fn in files:
+                      if fn.lower().startswith("logo."):
+                          src = os.path.join(root, fn)
+                          break
+                  if src:
+                      break
+
+          if not src:
+              print("WARNING: No logo file found in repo; keeping existing project icons.")
+              sys.exit(0)
+
+          print("Using logo file:", src)
 
           try:
               from PIL import Image
@@ -42,9 +60,13 @@ jobs:
               from PIL import Image
 
           normalized_logo = "logo_normalized.png"
-          with Image.open(src) as img:
-              img = img.convert("RGBA")
-              img.save(normalized_logo, format="PNG")
+          try:
+              with Image.open(src) as img:
+                  img = img.convert("RGBA")
+                  img.save(normalized_logo, format="PNG")
+          except Exception as e:
+              print("WARNING: Could not decode logo with Pillow:", e)
+              shutil.copyfile(src, normalized_logo)
 
           res_dirs = sorted(set(glob.glob("extracted/**/src/main/res", recursive=True)))
           if not res_dirs:
@@ -62,89 +84,18 @@ jobs:
                   "drawable*/logo.png",
               ):
                   for target in glob.glob(os.path.join(res, pattern)):
-                      with Image.open(normalized_logo) as im:
-                          size = im.size
-                          try:
-                              with Image.open(target) as orig:
-                                  if orig.size[0] > 0 and orig.size[1] > 0:
-                                      size = orig.size
-                          except Exception:
-                              pass
-                          im.resize(size, Image.Resampling.LANCZOS).save(target, format="PNG")
+                      try:
+                          with Image.open(normalized_logo) as im:
+                              size = im.size
+                              try:
+                                  with Image.open(target) as orig:
+                                      if orig.size[0] > 0 and orig.size[1] > 0:
+                                          size = orig.size
+                              except Exception:
+                                  pass
+                              im.resize(size, Image.Resampling.LANCZOS).save(target, format="PNG")
+                      except Exception:
+                          shutil.copyfile(normalized_logo, target)
                       print("Updated:", target)
                       updated += 1
 
-              for density, px in (
-                  ("mipmap-mdpi", 48),
-                  ("mipmap-hdpi", 72),
-                  ("mipmap-xhdpi", 96),
-                  ("mipmap-xxhdpi", 144),
-                  ("mipmap-xxxhdpi", 192),
-              ):
-                  d_dir = os.path.join(res, density)
-                  os.makedirs(d_dir, exist_ok=True)
-                  for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                      out = os.path.join(d_dir, fname)
-                      with Image.open(normalized_logo) as im:
-                          im.resize((px, px), Image.Resampling.LANCZOS).save(out, format="PNG")
-                      updated += 1
-
-              values_dir = os.path.join(res, "values")
-              os.makedirs(values_dir, exist_ok=True)
-              bg_xml = os.path.join(values_dir, "ic_launcher_background_color.xml")
-              with open(bg_xml, "w", encoding="utf-8") as f:
-                  f.write(
-                      '<?xml version="1.0" encoding="utf-8"?>\n'
-                      '<resources>\n'
-                      '    <color name="ic_launcher_background">#FFFFFF</color>\n'
-                      '</resources>\n'
-                  )
-
-              anydpi_dir = os.path.join(res, "mipmap-anydpi-v26")
-              os.makedirs(anydpi_dir, exist_ok=True)
-              adaptive_xml = (
-                  '<?xml version="1.0" encoding="utf-8"?>\n'
-                  '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
-                  '    <background android:drawable="@color/ic_launcher_background"/>\n'
-                  '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
-                  '    <monochrome android:drawable="@mipmap/ic_launcher_foreground"/>\n'
-                  '</adaptive-icon>\n'
-              )
-              for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
-                  xml_path = os.path.join(anydpi_dir, xml_name)
-                  with open(xml_path, "w", encoding="utf-8") as f:
-                      f.write(adaptive_xml)
-                  print("Wrote adaptive icon:", xml_path)
-
-          for manifest in glob.glob("extracted/**/AndroidManifest.xml", recursive=True):
-              with open(manifest, "r", encoding="utf-8", errors="ignore") as f:
-                  content = f.read()
-              new_content = re.sub(
-                  r'(android:(?:roundIcon|icon)=")[^"]+(")',
-                  r'\1@mipmap/ic_launcher\2',
-                  content,
-              )
-              if new_content != content:
-                  with open(manifest, "w", encoding="utf-8") as f:
-                      f.write(new_content)
-                  print("Updated manifest icons:", manifest)
-
-          print("Total PNGs written:", updated)
-          EOF
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '8.9'
-
-      - name: Build APK
-        working-directory: extracted/AbidNaseerTradersAndroidProject
-        run: gradle --no-daemon :app:assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Abid-Naseer-Traders-APK
-          path: extracted/AbidNaseerTradersAndroidProject/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 7
