@@ -1,4 +1,3 @@
-
 name: Build Abid Naseer Traders APK
 
 on:
@@ -25,6 +24,12 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -q AbidNaseerTraders_Android_MobileBuild.zip -d extracted
+
+      - name: Apply app logo
+        run: |
+          find extracted/AbidNaseerTradersAndroidProject -path "*/res/mipmap*" -type d -exec cp logo.png {}/ic_launcher.png \; 2>/dev/null || true
+          find extracted/AbidNaseerTradersAndroidProject -path "*/res/mipmap*" -type d -exec cp logo.png {}/ic_launcher_round.png \; 2>/dev/null || true
+          find extracted/AbidNaseerTradersAndroidProject -path "*/res/drawable" -type d -exec cp logo.png {}/logo.png \; 2>/dev/null || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
