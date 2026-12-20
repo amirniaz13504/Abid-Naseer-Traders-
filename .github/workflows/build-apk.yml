@@ -21,8 +21,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Configure Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+
       - name: Install Android SDK packages
         run: |
+          if [ ! -f "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            echo "ERROR: Android SDK command-line tools were not found."
+            ls -R "$ANDROID_HOME/cmdline-tools" || true
+            exit 1
+          fi
+
+          yes | sdkmanager --licenses || true
+
           sdkmanager "platform-tools" \
             "platforms;android-34" \
             "platforms;android-35" \
@@ -49,17 +64,22 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
-          import shutil
           import sys
+          import subprocess
 
           logo = Path("logo.png")
 
           if not logo.exists():
-              print("ERROR: logo.png was not found in the repository root.")
+              print("ERROR: logo.png was not found in repository root.")
               sys.exit(1)
 
-          project = Path("extracted")
-          manifests = list(project.glob("**/src/main/AndroidManifest.xml"))
+          try:
+              from PIL import Image
+          except ImportError:
+              subprocess.check_call([sys.executable, "-m", "pip", "install", "Pillow"])
+              from PIL import Image
+
+          manifests = list(Path("extracted").glob("**/src/main/AndroidManifest.xml"))
 
           if not manifests:
               print("ERROR: AndroidManifest.xml was not found.")
@@ -68,13 +88,6 @@ jobs:
           manifest = manifests[0]
           res = manifest.parent / "res"
           res.mkdir(parents=True, exist_ok=True)
-
-          try:
-              from PIL import Image
-          except ImportError:
-              import subprocess
-              subprocess.check_call([sys.executable, "-m", "pip", "install", "Pillow"])
-              from PIL import Image
 
           sizes = {
               "mdpi": 48,
@@ -99,10 +112,8 @@ jobs:
               canvas.save(folder / "ic_launcher.png")
               canvas.save(folder / "ic_launcher_round.png")
 
-          for folder in [
-              "mipmap-anydpi-v26"
-          ]:
-              (res / folder).mkdir(parents=True, exist_ok=True)
+          adaptive_folder = res / "mipmap-anydpi-v26"
+          adaptive_folder.mkdir(parents=True, exist_ok=True)
 
           adaptive = '''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -112,7 +123,7 @@ jobs:
           '''
 
           for name in ["ic_launcher.xml", "ic_launcher_round.xml"]:
-              (res / "mipmap-anydpi-v26" / name).write_text(adaptive)
+              (adaptive_folder / name).write_text(adaptive)
 
           tree = ET.parse(manifest)
           root = tree.getroot()
@@ -121,7 +132,7 @@ jobs:
           application = root.find("application")
 
           if application is None:
-              print("ERROR: application element not found in manifest.")
+              print("ERROR: application element not found.")
               sys.exit(1)
 
           application.set(android_ns + "icon", "@mipmap/ic_launcher")
