@@ -27,9 +27,39 @@ jobs:
 
       - name: Apply app logo
         run: |
-          find extracted/AbidNaseerTradersAndroidProject -path "*/res/mipmap*" -type d -exec cp logo.png {}/ic_launcher.png \; 2>/dev/null || true
-          find extracted/AbidNaseerTradersAndroidProject -path "*/res/mipmap*" -type d -exec cp logo.png {}/ic_launcher_round.png \; 2>/dev/null || true
-          find extracted/AbidNaseerTradersAndroidProject -path "*/res/drawable" -type d -exec cp logo.png {}/logo.png \; 2>/dev/null || true
+          PROJECT_DIR="extracted/AbidNaseerTradersAndroidProject"
+          python3 - <<'EOF'
+          import glob, os, shutil
+
+          src = "logo.png"
+          if not os.path.exists(src):
+              print("logo.png missing")
+              raise SystemExit(0)
+
+          targets = []
+          for pattern in [
+              "**/res/mipmap-*/ic_launcher.png",
+              "**/res/mipmap-*/ic_launcher_round.png",
+              "**/res/mipmap-*/ic_launcher_foreground.png",
+              "**/res/drawable*/ic_launcher_foreground.png",
+              "**/res/drawable*/logo.png",
+          ]:
+              targets.extend(glob.glob(f"extracted/**/{pattern}", recursive=True))
+
+          for d in glob.glob("extracted/**/res/mipmap-*", recursive=True):
+              for name in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  p = os.path.join(d, name)
+                  if os.path.exists(p):
+                      targets.append(p)
+
+          seen = set()
+          for t in sorted(set(targets)):
+              shutil.copyfile(src, t)
+              print("Updated:", t)
+              seen.add(t)
+          print("Total updated:", len(seen))
+          EOF
+          ls -la "$PROJECT_DIR/app/src/main/res/mipmap-"* 2>/dev/null || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
